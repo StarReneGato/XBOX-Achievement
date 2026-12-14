@@ -3,298 +3,117 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Xbox Achievement Creator</title>
+<title>Achievement Creator</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    min-height: 100vh;
-    font-family: 'Segoe UI', system-ui, sans-serif;
-    background: radial-gradient(ellipse at 50% 0%, #1a2a1a 0%, #0a0e0a 60%, #050805 100%);
-    color: #fff;
-    padding: 30px 20px 60px;
-  }
+  body { min-height: 100vh; font-family: 'Segoe UI', system-ui, sans-serif; background: radial-gradient(ellipse at 50% 0%, #1a2a1a 0%, #0a0e0a 60%, #050805 100%); color: #fff; padding: 30px 20px 60px; }
   .container { max-width: 700px; margin: 0 auto; }
-
   .header { text-align: center; margin-bottom: 30px; }
-  .header h1 {
-    font-size: 28px; font-weight: 700; margin-bottom: 6px;
-    background: linear-gradient(90deg, #4ade80, #107C10);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
+  .header h1 { font-size: 28px; font-weight: 700; margin-bottom: 6px; background: linear-gradient(90deg, #4ade80, #107C10); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
   .header p { color: #888; font-size: 14px; }
-
-  .card {
-    background: rgba(20, 20, 20, 0.8);
-    border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 12px;
-    padding: 24px;
-    margin-bottom: 20px;
-    backdrop-filter: blur(10px);
-  }
-  .card h2 {
-    font-size: 16px; font-weight: 600; margin-bottom: 16px;
-    color: #4ade80; letter-spacing: 1px; text-transform: uppercase;
-  }
-
+  .card { background: rgba(20, 20, 20, 0.8); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 24px; margin-bottom: 20px; backdrop-filter: blur(10px); }
+  .card h2 { font-size: 16px; font-weight: 600; margin-bottom: 16px; color: #4ade80; letter-spacing: 1px; text-transform: uppercase; }
   .field { margin-bottom: 16px; }
-  .field label {
-    display: block; font-size: 13px; color: #aaa;
-    margin-bottom: 6px; font-weight: 500;
-  }
-  .field input, .field textarea {
-    width: 100%; padding: 12px 14px;
-    background: rgba(0,0,0,0.4);
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 8px; color: #fff;
-    font-size: 15px; font-family: inherit;
-    transition: border-color 0.2s;
-  }
-  .field input:focus, .field textarea:focus {
-    outline: none; border-color: #107C10;
-  }
+  .field label { display: block; font-size: 13px; color: #aaa; margin-bottom: 6px; font-weight: 500; }
+  .field input, .field textarea { width: 100%; padding: 12px 14px; background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: #fff; font-size: 15px; font-family: inherit; transition: border-color 0.2s; }
+  .field input:focus, .field textarea:focus { outline: none; border-color: #107C10; }
   .field textarea { resize: vertical; min-height: 60px; }
 
-  .style-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-  }
-  .style-option {
-    padding: 16px 12px;
-    background: rgba(0,0,0,0.4);
-    border: 2px solid rgba(255,255,255,0.1);
-    border-radius: 10px;
-    cursor: pointer;
-    text-align: center;
-    transition: all 0.2s;
-  }
+  .style-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .style-option { padding: 16px 12px; background: rgba(0,0,0,0.4); border: 2px solid rgba(255,255,255,0.1); border-radius: 10px; cursor: pointer; text-align: center; transition: all 0.2s; }
   .style-option:hover { border-color: rgba(16,124,16,0.5); transform: translateY(-2px); }
-  .style-option.active {
-    border-color: #107C10;
-    background: rgba(16,124,16,0.15);
-    box-shadow: 0 0 20px rgba(16,124,16,0.3);
-  }
-  .style-option .style-name {
-    font-size: 14px; font-weight: 600; margin-top: 8px;
-  }
-  .style-option .style-preview {
-    height: 40px; border-radius: 6px; margin-bottom: 8px;
-  }
+  .style-option.active { border-color: #107C10; background: rgba(16,124,16,0.15); box-shadow: 0 0 20px rgba(16,124,16,0.3); }
+  .style-option .style-name { font-size: 14px; font-weight: 600; margin-top: 8px; }
+  .style-option .style-preview { height: 40px; border-radius: 6px; margin-bottom: 8px; }
   .style-xbox .style-preview { background: linear-gradient(180deg, #1a6b1a, #0a3a0a); border-radius: 20px; }
   .style-steam .style-preview { background: linear-gradient(180deg, #1b2838, #0e1621); border: 1px solid #67c1f5; }
   .style-playstation .style-preview { background: linear-gradient(180deg, rgba(0,48,135,0.9), rgba(0,30,80,0.9)); border: 1px solid rgba(255,255,255,0.2); }
 
-  .icons-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
-    gap: 10px;
-  }
-  .icon-option {
-    aspect-ratio: 1;
-    background: rgba(0,0,0,0.4);
-    border: 2px solid rgba(255,255,255,0.1);
-    border-radius: 10px;
-    cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
-    transition: all 0.2s; padding: 8px;
-  }
+  .color-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .color-option { aspect-ratio: 1; border-radius: 10px; cursor: pointer; border: 3px solid rgba(255,255,255,0.1); transition: all 0.2s; position: relative; }
+  .color-option:hover { transform: translateY(-2px); }
+  .color-option.active { border-color: #fff; box-shadow: 0 0 20px rgba(255,255,255,0.3); }
+  .color-option::after { content: attr(data-name); position: absolute; bottom: 4px; left: 0; right: 0; text-align: center; font-size: 10px; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.8); }
+  .color-green { background: radial-gradient(circle, #1a6b1a, #0a3a0a); }
+  .color-blue { background: radial-gradient(circle, #1b3a5a, #0e1621); }
+  .color-purple { background: radial-gradient(circle, #6b21a8, #2e1065); }
+  .color-red { background: radial-gradient(circle, #991b1b, #450a0a); }
+  .color-gold { background: radial-gradient(circle, #a16207, #422006); }
+
+  .icon-type-switch { display: flex; gap: 8px; margin-bottom: 12px; }
+  .switch-btn { flex: 1; padding: 10px; background: rgba(0,0,0,0.4); border: 2px solid rgba(255,255,255,0.1); border-radius: 8px; cursor: pointer; text-align: center; font-size: 13px; font-weight: 600; transition: all 0.2s; }
+  .switch-btn.active { border-color: #107C10; background: rgba(16,124,16,0.15); }
+  .switch-btn:hover { border-color: rgba(16,124,16,0.5); }
+
+  .icons-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)); gap: 8px; }
+  .icon-option { aspect-ratio: 1; background: rgba(0,0,0,0.4); border: 2px solid rgba(255,255,255,0.1); border-radius: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; padding: 6px; }
   .icon-option:hover { border-color: rgba(16,124,16,0.5); transform: translateY(-2px); }
-  .icon-option.active {
-    border-color: #107C10;
-    background: rgba(16,124,16,0.15);
-    box-shadow: 0 0 20px rgba(16,124,16,0.3);
-  }
+  .icon-option.active { border-color: #107C10; background: rgba(16,124,16,0.15); box-shadow: 0 0 20px rgba(16,124,16,0.3); }
   .icon-option svg { width: 100%; height: 100%; }
 
-  .preview-box {
-    border-radius: 10px;
-    padding: 40px 20px;
-    display: flex; align-items: center; justify-content: center;
-    min-height: 160px; margin-bottom: 16px;
-  }
+  .custom-image-area { display: none; }
+  .custom-image-area.visible { display: block; }
+  .upload-zone { border: 2px dashed rgba(255,255,255,0.2); border-radius: 10px; padding: 20px; text-align: center; cursor: pointer; transition: all 0.2s; }
+  .upload-zone:hover { border-color: #107C10; background: rgba(16,124,16,0.05); }
+  .upload-zone p { color: #888; font-size: 13px; margin-top: 8px; }
+  .upload-zone input { display: none; }
+  .image-preview { max-width: 100px; max-height: 100px; margin: 10px auto; border-radius: 8px; display: none; }
+  .image-preview.visible { display: block; }
+
+  .preview-box { border-radius: 10px; padding: 40px 20px; display: flex; align-items: center; justify-content: center; min-height: 160px; margin-bottom: 16px; }
   .preview-xbox { background: radial-gradient(ellipse at 50% 50%, #1a2a1a 0%, #0a0e0a 100%); }
   .preview-steam { background: radial-gradient(ellipse at 50% 50%, #1a2a3a 0%, #0a0e1a 100%); }
   .preview-playstation { background: radial-gradient(ellipse at 50% 50%, #0a1a3a 0%, #050a1a 100%); }
+  .preview-purple { background: radial-gradient(ellipse at 50% 50%, #2a1a3a 0%, #140a1a 100%); }
+  .preview-red { background: radial-gradient(ellipse at 50% 50%, #3a1a1a 0%, #1a0a0a 100%); }
+  .preview-gold { background: radial-gradient(ellipse at 50% 50%, #3a2a1a 0%, #1a140a 100%); }
 
-  .mini-achievement {
-    display: flex; align-items: center;
-    position: relative; width: 100%; max-width: 500px;
-  }
-
-  .mini-xbox {
-    min-height: 70px; padding: 14px 24px 14px 80px;
-    background: linear-gradient(180deg, #1a6b1a 0%, #0d4a0d 40%, #0a3a0a 100%);
-    border-radius: 35px;
-    box-shadow: 0 0 0 1px rgba(255,255,255,0.15) inset, 0 10px 30px rgba(0,0,0,0.6);
-  }
-  .mini-xbox::before {
-    content: ''; position: absolute;
-    top: 0; left: 0; right: 0; height: 50%;
-    background: linear-gradient(180deg, rgba(255,255,255,0.15) 0%, transparent 100%);
-    border-radius: 35px 35px 0 0;
-  }
-
-  .mini-steam {
-    min-height: 65px; padding: 12px 20px 12px 75px;
-    background: linear-gradient(180deg, #1b2838 0%, #0e1621 100%);
-    border-radius: 6px;
-    border: 1px solid rgba(103,193,245,0.3);
-    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
-  }
-  .mini-steam::before {
-    content: ''; position: absolute;
-    top: 0; left: 0; right: 0; height: 50%;
-    background: linear-gradient(180deg, rgba(103,193,245,0.1) 0%, transparent 100%);
-    border-radius: 6px 6px 0 0;
-  }
-
-  .mini-playstation {
-    min-height: 65px; padding: 12px 20px 12px 75px;
-    background: linear-gradient(180deg, rgba(0,48,135,0.9) 0%, rgba(0,30,80,0.9) 100%);
-    border-radius: 10px;
-    border: 1px solid rgba(255,255,255,0.2);
-    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
-    backdrop-filter: blur(10px);
-  }
-  .mini-playstation::before {
-    content: ''; position: absolute;
-    top: 0; left: 0; right: 0; height: 50%;
-    background: linear-gradient(180deg, rgba(255,255,255,0.1) 0%, transparent 100%);
-    border-radius: 10px 10px 0 0;
-  }
-
-  .mini-icon {
-    position: absolute; left: 8px; top: 50%;
-    transform: translateY(-50%);
-    width: 54px; height: 54px;
-  }
-  .mini-icon svg { width: 100%; height: 100%; }
+  .mini-achievement { display: flex; align-items: center; position: relative; width: 100%; max-width: 500px; }
+  .mini-xbox { min-height: 70px; padding: 14px 24px 14px 80px; background: linear-gradient(180deg, #1a6b1a, #0d4a0d 40%, #0a3a0a); border-radius: 35px; box-shadow: 0 0 0 1px rgba(255,255,255,0.15) inset, 0 10px 30px rgba(0,0,0,0.6); }
+  .mini-xbox::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 50%; background: linear-gradient(180deg, rgba(255,255,255,0.15), transparent); border-radius: 35px 35px 0 0; }
+  .mini-steam { min-height: 65px; padding: 12px 20px 12px 75px; background: linear-gradient(180deg, #1b2838, #0e1621); border-radius: 6px; border: 1px solid rgba(103,193,245,0.3); box-shadow: 0 10px 30px rgba(0,0,0,0.6); }
+  .mini-steam::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 50%; background: linear-gradient(180deg, rgba(103,193,245,0.1), transparent); border-radius: 6px 6px 0 0; }
+  .mini-playstation { min-height: 65px; padding: 12px 20px 12px 75px; background: linear-gradient(180deg, rgba(0,48,135,0.9), rgba(0,30,80,0.9)); border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 10px 30px rgba(0,0,0,0.6); backdrop-filter: blur(10px); }
+  .mini-playstation::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 50%; background: linear-gradient(180deg, rgba(255,255,255,0.1), transparent); border-radius: 10px 10px 0 0; }
+  .mini-icon { position: absolute; left: 8px; top: 50%; transform: translateY(-50%); width: 54px; height: 54px; overflow: hidden; border-radius: 50%; }
+  .mini-icon svg, .mini-icon img { width: 100%; height: 100%; object-fit: cover; }
   .mini-text { flex: 1; min-width: 0; }
-  .mini-title {
-    font-size: 15px; font-weight: 600; color: #fff;
-    line-height: 1.25; word-wrap: break-word;
-  }
-  .mini-subtitle {
-    font-size: 12px; color: rgba(255,255,255,0.85);
-    margin-top: 3px; line-height: 1.3; word-wrap: break-word;
-  }
+  .mini-title { font-size: 15px; font-weight: 600; color: #fff; line-height: 1.25; word-wrap: break-word; }
+  .mini-subtitle { font-size: 12px; color: rgba(255,255,255,0.85); margin-top: 3px; line-height: 1.3; word-wrap: break-word; }
   .mini-steam .mini-title { color: #67c1f5; }
   .mini-steam .mini-subtitle { color: #c7d5e0; }
 
   .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
-  .btn {
-    flex: 1; min-width: 140px;
-    padding: 12px 20px; border: none; border-radius: 8px;
-    font-size: 14px; font-weight: 600; cursor: pointer;
-    transition: all 0.2s; font-family: inherit;
-  }
-  .btn-primary {
-    background: linear-gradient(180deg, #107C10 0%, #0d5a0d 100%);
-    color: #fff;
-  }
-  .btn-primary:hover { background: linear-gradient(180deg, #16a34a 0%, #107C10 100%); }
-  .btn-secondary {
-    background: rgba(255,255,255,0.08);
-    color: #fff; border: 1px solid rgba(255,255,255,0.15);
-  }
+  .btn { flex: 1; min-width: 140px; padding: 12px 20px; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s; font-family: inherit; }
+  .btn-primary { background: linear-gradient(180deg, #107C10, #0d5a0d); color: #fff; }
+  .btn-primary:hover { background: linear-gradient(180deg, #16a34a, #107C10); }
+  .btn-secondary { background: rgba(255,255,255,0.08); color: #fff; border: 1px solid rgba(255,255,255,0.15); }
   .btn-secondary:hover { background: rgba(255,255,255,0.15); }
-
-  .link-box {
-    margin-top: 16px; padding: 12px;
-    background: rgba(0,0,0,0.5);
-    border: 1px solid rgba(16,124,16,0.3);
-    border-radius: 8px;
-    font-family: 'Courier New', monospace;
-    font-size: 12px; color: #4ade80;
-    word-break: break-all; display: none;
-  }
+  .link-box { margin-top: 16px; padding: 12px; background: rgba(0,0,0,0.5); border: 1px solid rgba(16,124,16,0.3); border-radius: 8px; font-family: 'Courier New', monospace; font-size: 12px; color: #4ade80; word-break: break-all; display: none; }
   .link-box.visible { display: block; }
-
-  .toast {
-    position: fixed; bottom: 30px; left: 50%;
-    transform: translateX(-50%) translateY(100px);
-    background: #107C10; color: #fff;
-    padding: 12px 24px; border-radius: 8px;
-    font-weight: 600; opacity: 0;
-    transition: all 0.3s; z-index: 1000;
-    pointer-events: none;
-  }
-  .toast.show {
-    opacity: 1; transform: translateX(-50%) translateY(0);
-  }
-
-  .template-list { display: grid; gap: 8px; }
-  .template-item {
-    padding: 12px 14px;
-    background: rgba(0,0,0,0.3);
-    border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 8px; cursor: pointer;
-    transition: all 0.2s;
-    display: flex; align-items: center; gap: 12px;
-  }
-  .template-item:hover {
-    background: rgba(16,124,16,0.15);
-    border-color: rgba(16,124,16,0.4);
-  }
+  .toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(100px); background: #107C10; color: #fff; padding: 12px 24px; border-radius: 8px; font-weight: 600; opacity: 0; transition: all 0.3s; z-index: 1000; pointer-events: none; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .template-list, .collection-list { display: grid; gap: 8px; }
+  .template-item, .collection-item { padding: 12px 14px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 12px; }
+  .template-item:hover { background: rgba(16,124,16,0.15); border-color: rgba(16,124,16,0.4); }
   .template-icon { font-size: 22px; flex-shrink: 0; }
-  .template-info { flex: 1; min-width: 0; }
-  .template-title { font-size: 14px; font-weight: 600; }
-  .template-sub { font-size: 12px; color: #888; margin-top: 2px; word-wrap: break-word; }
-
-  .collection-list { display: grid; gap: 8px; }
-  .collection-item {
-    padding: 12px 14px;
-    background: rgba(0,0,0,0.3);
-    border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 8px;
-    display: flex; align-items: center; gap: 12px;
-  }
-  .collection-info { flex: 1; min-width: 0; }
-  .collection-title { font-size: 14px; font-weight: 600; }
-  .collection-sub { font-size: 12px; color: #888; margin-top: 2px; word-wrap: break-word; }
+  .template-info, .collection-info { flex: 1; min-width: 0; }
+  .template-title, .collection-title { font-size: 14px; font-weight: 600; }
+  .template-sub, .collection-sub { font-size: 12px; color: #888; margin-top: 2px; word-wrap: break-word; }
   .collection-actions { display: flex; gap: 6px; flex-shrink: 0; }
-  .icon-btn {
-    width: 32px; height: 32px;
-    border: 1px solid rgba(255,255,255,0.15);
-    background: rgba(255,255,255,0.05);
-    color: #fff; border-radius: 6px;
-    cursor: pointer; display: flex;
-    align-items: center; justify-content: center;
-    font-size: 14px; transition: all 0.2s;
-  }
+  .icon-btn { width: 32px; height: 32px; border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.05); color: #fff; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 14px; transition: all 0.2s; }
   .icon-btn:hover { background: rgba(255,255,255,0.15); }
   .icon-btn.danger:hover { background: rgba(220,50,50,0.3); border-color: rgba(220,50,50,0.5); }
-
-  .empty {
-    text-align: center; padding: 30px 20px;
-    color: #666; font-size: 14px;
-  }
-
-  .back-link {
-    display: inline-block; margin-bottom: 20px;
-    color: #4ade80; text-decoration: none; font-size: 14px;
-  }
+  .empty { text-align: center; padding: 30px 20px; color: #666; font-size: 14px; }
+  .back-link { display: inline-block; margin-bottom: 20px; color: #4ade80; text-decoration: none; font-size: 14px; }
   .back-link:hover { text-decoration: underline; }
-
-  @media (max-width: 500px) {
-    body { padding: 20px 14px 40px; }
-    .header h1 { font-size: 22px; }
-    .card { padding: 18px; }
-    .btn { min-width: 120px; padding: 10px 14px; font-size: 13px; }
-    .style-grid { grid-template-columns: 1fr; }
-  }
+  @media (max-width: 500px) { body { padding: 20px 14px 40px; } .header h1 { font-size: 22px; } .card { padding: 18px; } .btn { min-width: 120px; padding: 10px 14px; font-size: 13px; } .style-grid { grid-template-columns: 1fr; } .color-grid { grid-template-columns: repeat(5, 1fr); } }
 </style>
 </head>
 <body>
-
 <div class="container">
   <a href="index.html" class="back-link">← Вернуться к ачивке</a>
-
-  <div class="header">
-    <h1>🏆 Achievement Creator</h1>
-    <p>Создай персональную ачивку и собери коллекцию</p>
-  </div>
+  <div class="header"><h1>🏆 Achievement Creator</h1><p>Создай персональную ачивку и собери коллекцию</p></div>
 
   <div class="card">
     <h2>🎨 Создать ачивку</h2>
@@ -302,31 +121,52 @@
     <div class="field">
       <label>Стиль</label>
       <div class="style-grid" id="styleGrid">
-        <div class="style-option style-xbox active" data-style="xbox">
-          <div class="style-preview"></div>
-          <div class="style-name">Xbox</div>
-        </div>
-        <div class="style-option style-steam" data-style="steam">
-          <div class="style-preview"></div>
-          <div class="style-name">Steam</div>
-        </div>
-        <div class="style-option style-playstation" data-style="playstation">
-          <div class="style-preview"></div>
-          <div class="style-name">PlayStation</div>
-        </div>
+        <div class="style-option style-xbox active" data-style="xbox"><div class="style-preview"></div><div class="style-name">Xbox</div></div>
+        <div class="style-option style-steam" data-style="steam"><div class="style-preview"></div><div class="style-name">Steam</div></div>
+        <div class="style-option style-playstation" data-style="playstation"><div class="style-preview"></div><div class="style-name">PlayStation</div></div>
       </div>
     </div>
 
     <div class="field">
-      <label>Иконка</label>
-      <div class="icons-grid" id="iconsGrid"></div>
+      <label>Цветовая палитра</label>
+      <div class="color-grid" id="colorGrid">
+        <div class="color-option color-green active" data-color="green" data-name="Зелёный"></div>
+        <div class="color-option color-blue" data-color="blue" data-name="Синий"></div>
+        <div class="color-option color-purple" data-color="purple" data-name="Фиолетовый"></div>
+        <div class="color-option color-red" data-color="red" data-name="Красный"></div>
+        <div class="color-option color-gold" data-color="gold" data-name="Золотой"></div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Тип иконки</label>
+      <div class="icon-type-switch">
+        <div class="switch-btn active" data-type="preset">🎨 Готовые значки</div>
+        <div class="switch-btn" data-type="custom">🖼️ Своя картинка</div>
+      </div>
+
+      <div id="presetIconsArea">
+        <div class="icons-grid" id="iconsGrid"></div>
+      </div>
+
+      <div class="custom-image-area" id="customImageArea">
+        <div class="field" style="margin-top:12px">
+          <label for="imageUrlInput">URL картинки (например, ссылка на imgur)</label>
+          <input type="text" id="imageUrlInput" placeholder="https://example.com/image.png">
+        </div>
+        <div class="upload-zone" id="uploadZone">
+          <div style="font-size:32px">📤</div>
+          <p>Или нажми, чтобы загрузить файл</p>
+          <input type="file" id="fileInput" accept="image/*">
+        </div>
+        <img class="image-preview" id="imagePreview" alt="preview">
+      </div>
     </div>
 
     <div class="field">
       <label for="titleInput">Заголовок</label>
       <input type="text" id="titleInput" placeholder="Жизненное достижение получено!" maxlength="80">
     </div>
-
     <div class="field">
       <label for="subtitleInput">Описание</label>
       <textarea id="subtitleInput" placeholder="Прийти на учебу единственным из класса" maxlength="200"></textarea>
@@ -346,48 +186,56 @@
       <button class="btn btn-primary" id="copyBtn">📋 Скопировать ссылку</button>
       <button class="btn btn-secondary" id="saveBtn">💾 В коллекцию</button>
     </div>
-
     <div class="link-box" id="linkBox"></div>
   </div>
 
-  <div class="card">
-    <h2>⚡ Готовые шаблоны</h2>
-    <div class="template-list" id="templateList"></div>
-  </div>
-
-  <div class="card">
-    <h2>📚 Моя коллекция</h2>
-    <div id="collectionList"></div>
-  </div>
+  <div class="card"><h2>⚡ Готовые шаблоны</h2><div class="template-list" id="templateList"></div></div>
+  <div class="card"><h2>📚 Моя коллекция</h2><div id="collectionList"></div></div>
 </div>
-
 <div class="toast" id="toast"></div>
 
 <script>
 const ICONS = {
-  diamond: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-    <defs><radialGradient id="sb" cx="40%" cy="35%"><stop offset="0%" stop-color="#e8e8e8"/><stop offset="100%" stop-color="#505050"/></radialGradient>
-    <linearGradient id="gg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fff"/><stop offset="100%" stop-color="#8aa8b8"/></linearGradient>
-    <linearGradient id="lg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#4ade80"/><stop offset="100%" stop-color="#14532d"/></linearGradient></defs>
-    <circle cx="50" cy="50" r="42" fill="url(#sb)"/>
-    <g fill="url(#lg)"><path d="M 20 65 Q 15 55 18 45 Q 22 50 25 55 Q 20 58 20 65 Z"/><path d="M 22 70 Q 18 62 22 52 Q 26 58 28 63 Q 24 66 22 70 Z"/><path d="M 26 74 Q 24 66 28 58 Q 31 64 33 69 Q 29 71 26 74 Z"/><path d="M 32 77 Q 31 70 34 63 Q 37 69 38 74 Q 35 76 32 77 Z"/><path d="M 39 79 Q 39 73 41 67 Q 43 73 44 78 Q 41 79 39 79 Z"/></g>
-    <g fill="url(#lg)"><path d="M 80 65 Q 85 55 82 45 Q 78 50 75 55 Q 80 58 80 65 Z"/><path d="M 78 70 Q 82 62 78 52 Q 74 58 72 63 Q 76 66 78 70 Z"/><path d="M 74 74 Q 76 66 72 58 Q 69 64 67 69 Q 71 71 74 74 Z"/><path d="M 68 77 Q 69 70 66 63 Q 63 69 62 74 Q 65 76 68 77 Z"/><path d="M 61 79 Q 61 73 59 67 Q 57 73 56 78 Q 59 79 61 79 Z"/></g>
-    <polygon points="38,30 62,30 72,48 50,74 28,48" fill="url(#gg)" stroke="#fff" stroke-width="1"/>
-    <line x1="28" y1="48" x2="72" y2="48" stroke="#fff" stroke-width="0.8"/>
-  </svg>`
+  diamond: `<svg viewBox="0 0 100 100"><defs><radialGradient id="sb" cx="40%" cy="35%"><stop offset="0%" stop-color="#e8e8e8"/><stop offset="100%" stop-color="#505050"/></radialGradient><linearGradient id="gg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fff"/><stop offset="100%" stop-color="#8aa8b8"/></linearGradient><linearGradient id="lg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#4ade80"/><stop offset="100%" stop-color="#14532d"/></linearGradient></defs><circle cx="50" cy="50" r="42" fill="url(#sb)"/><g fill="url(#lg)"><path d="M 20 65 Q 15 55 18 45 Q 22 50 25 55 Q 20 58 20 65 Z"/><path d="M 22 70 Q 18 62 22 52 Q 26 58 28 63 Q 24 66 22 70 Z"/><path d="M 26 74 Q 24 66 28 58 Q 31 64 33 69 Q 29 71 26 74 Z"/><path d="M 32 77 Q 31 70 34 63 Q 37 69 38 74 Q 35 76 32 77 Z"/><path d="M 39 79 Q 39 73 41 67 Q 43 73 44 78 Q 41 79 39 79 Z"/></g><g fill="url(#lg)"><path d="M 80 65 Q 85 55 82 45 Q 78 50 75 55 Q 80 58 80 65 Z"/><path d="M 78 70 Q 82 62 78 52 Q 74 58 72 63 Q 76 66 78 70 Z"/><path d="M 74 74 Q 76 66 72 58 Q 69 64 67 69 Q 71 71 74 74 Z"/><path d="M 68 77 Q 69 70 66 63 Q 63 69 62 74 Q 65 76 68 77 Z"/><path d="M 61 79 Q 61 73 59 67 Q 57 73 56 78 Q 59 79 61 79 Z"/></g><polygon points="38,30 62,30 72,48 50,74 28,48" fill="url(#gg)" stroke="#fff" stroke-width="1"/><line x1="28" y1="48" x2="72" y2="48" stroke="#fff" stroke-width="0.8"/></svg>`,
+  trophy: `<svg viewBox="0 0 100 100"><defs><radialGradient id="sb" cx="40%" cy="35%"><stop offset="0%" stop-color="#e8e8e8"/><stop offset="100%" stop-color="#505050"/></radialGradient><linearGradient id="tg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#ffd700"/><stop offset="100%" stop-color="#8b6914"/></linearGradient><linearGradient id="lg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#4ade80"/><stop offset="100%" stop-color="#14532d"/></linearGradient></defs><circle cx="50" cy="50" r="42" fill="url(#sb)"/><g fill="url(#lg)"><path d="M 20 65 Q 15 55 18 45 Q 22 50 25 55 Q 20 58 20 65 Z"/><path d="M 22 70 Q 18 62 22 52 Q 26 58 28 63 Q 24 66 22 70 Z"/><path d="M 26 74 Q 24 66 28 58 Q 31 64 33 69 Q 29 71 26 74 Z"/><path d="M 32 77 Q 31 70 34 63 Q 37 69 38 74 Q 35 76 32 77 Z"/><path d="M 39 79 Q 39 73 41 67 Q 43 73 44 78 Q 41 79 39 79 Z"/></g><g fill="url(#lg)"><path d="M 80 65 Q 85 55 82 45 Q 78 50 75 55 Q 80 58 80 65 Z"/><path d="M 78 70 Q 82 62 78 52 Q 74 58 72 63 Q 76 66 78 70 Z"/><path d="M 74 74 Q 76 66 72 58 Q 69 64 67 69 Q 71 71 74 74 Z"/><path d="M 68 77 Q 69 70 66 63 Q 63 69 62 74 Q 65 76 68 77 Z"/><path d="M 61 79 Q 61 73 59 67 Q 57 73 56 78 Q 59 79 61 79 Z"/></g><path d="M 35 30 L 65 30 L 65 50 Q 65 60 50 62 Q 35 60 35 50 Z" fill="url(#tg)" stroke="#fff" stroke-width="0.8"/><rect x="46" y="62" width="8" height="6" fill="url(#tg)"/><path d="M 40 68 L 60 68 L 62 74 L 38 74 Z" fill="url(#tg)"/><text x="50" y="52" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">★</text></svg>`,
+  star: `<svg viewBox="0 0 100 100"><defs><radialGradient id="sb" cx="40%" cy="35%"><stop offset="0%" stop-color="#e8e8e8"/><stop offset="100%" stop-color="#505050"/></radialGradient><linearGradient id="sg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#ffd700"/><stop offset="100%" stop-color="#cc8800"/></linearGradient><linearGradient id="lg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#4ade80"/><stop offset="100%" stop-color="#14532d"/></linearGradient></defs><circle cx="50" cy="50" r="42" fill="url(#sb)"/><g fill="url(#lg)"><path d="M 20 65 Q 15 55 18 45 Q 22 50 25 55 Q 20 58 20 65 Z"/><path d="M 22 70 Q 18 62 22 52 Q 26 58 28 63 Q 24 66 22 70 Z"/><path d="M 26 74 Q 24 66 28 58 Q 31 64 33 69 Q 29 71 26 74 Z"/><path d="M 32 77 Q 31 70 34 63 Q 37 69 38 74 Q 35 76 32 77 Z"/><path d="M 39 79 Q 39 73 41 67 Q 43 73 44 78 Q 41 79 39 79 Z"/></g><g fill="url(#lg)"><path d="M 80 65 Q 85 55 82 45 Q 78 50 75 55 Q 80 58 80 65 Z"/><path d="M 78 70 Q 82 62 78 52 Q 74 58 72 63 Q 76 66 78 70 Z"/><path d="M 74 74 Q 76 66 72 58 Q 69 64 67 69 Q 71 71 74 74 Z"/><path d="M 68 77 Q 69 70 66 63 Q 63 69 62 74 Q 65 76 68 77 Z"/><path d="M 61 79 Q 61 73 59 67 Q 57 73 56 78 Q 59 79 61 79 Z"/></g><polygon points="50,22 58,42 80,42 62,55 68,76 50,63 32,76 38,55 20,42 42,42" fill="url(#sg)" stroke="#fff" stroke-width="0.8"/></svg>`,
+  heart: `<svg viewBox="0 0 100 100"><defs><radialGradient id="sb" cx="40%" cy="35%"><stop offset="0%" stop-color="#e8e8e8"/><stop offset="100%" stop-color="#505050"/></radialGradient><linearGradient id="hg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#ff4d6d"/><stop offset="100%" stop-color="#8b1a2b"/></linearGradient><linearGradient id="lg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#4ade80"/><stop offset="100%" stop-color="#14532d"/></linearGradient></defs><circle cx="50" cy="50" r="42" fill="url(#sb)"/><g fill="url(#lg)"><path d="M 20 65 Q 15 55 18 45 Q 22 50 25 55 Q 20 58 20 65 Z"/><path d="M 22 70 Q 18 62 22 52 Q 26 58 28 63 Q 24 66 22 70 Z"/><path d="M 26 74 Q 24 66 28 58 Q 31 64 33 69 Q 29 71 26 74 Z"/><path d="M 32 77 Q 31 70 34 63 Q 37 69 38 74 Q 35 76 32 77 Z"/><path d="M 39 79 Q 39 73 41 67 Q 43 73 44 78 Q 41 79 39 79 Z"/></g><g fill="url(#lg)"><path d="M 80 65 Q 85 55 82 45 Q 78 50 75 55 Q 80 58 80 65 Z"/><path d="M 78 70 Q 82 62 78 52 Q 74 58 72 63 Q 76 66 78 70 Z"/><path d="M 74 74 Q 76 66 72 58 Q 69 64 67 69 Q 71 71 74 74 Z"/><path d="M 68 77 Q 69 70 66 63 Q 63 69 62 74 Q 65 76 68 77 Z"/><path d="M 61 79 Q 61 73 59 67 Q 57 73 56 78 Q 59 79 61 79 Z"/></g><path d="M 50 72 C 30 55 22 45 22 38 C 22 30 28 25 35 25 C 40 25 45 28 50 33 C 55 28 60 25 65 25 C 72 25 78 30 78 38 C 78 45 70 55 50 72 Z" fill="url(#hg)" stroke="#fff" stroke-width="0.8"/></svg>`,
+  lightning: `<svg viewBox="0 0 100 100"><defs><radialGradient id="sb" cx="40%" cy="35%"><stop offset="0%" stop-color="#e8e8e8"/><stop offset="100%" stop-color="#505050"/></radialGradient><linearGradient id="lg2" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#ffd43b"/><stop offset="100%" stop-color="#e67700"/></linearGradient><linearGradient id="lg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#4ade80"/><stop offset="100%" stop-color="#14532d"/></linearGradient></defs><circle cx="50" cy="50" r="42" fill="url(#sb)"/><g fill="url(#lg)"><path d="M 20 65 Q 15 55 18 45 Q 22 50 25 55 Q 20 58 20 65 Z"/><path d="M 22 70 Q 18 62 22 52 Q 26 58 28 63 Q 24 66 22 70 Z"/><path d="M 26 74 Q 24 66 28 58 Q 31 64 33 69 Q 29 71 26 74 Z"/><path d="M 32 77 Q 31 70 34 63 Q 37 69 38 74 Q 35 76 32 77 Z"/><path d="M 39 79 Q 39 73 41 67 Q 43 73 44 78 Q 41 79 39 79 Z"/></g><g fill="url(#lg)"><path d="M 80 65 Q 85 55 82 45 Q 78 50 75 55 Q 80 58 80 65 Z"/><path d="M 78 70 Q 82 62 78 52 Q 74 58 72 63 Q 76 66 78 70 Z"/><path d="M 74 74 Q 76 66 72 58 Q 69 64 67 69 Q 71 71 74 74 Z"/><path d="M 68 77 Q 69 70 66 63 Q 63 69 62 74 Q 65 76 68 77 Z"/><path d="M 61 79 Q 61 73 59 67 Q 57 73 56 78 Q 59 79 61 79 Z"/></g><polygon points="55,22 35,52 48,52 42,78 68,45 52,45" fill="url(#lg2)" stroke="#fff" stroke-width="0.8"/></svg>`,
+  crown: `<svg viewBox="0 0 100 100"><defs><radialGradient id="sb" cx="40%" cy="35%"><stop offset="0%" stop-color="#e8e8e8"/><stop offset="100%" stop-color="#505050"/></radialGradient><linearGradient id="cg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#ffd700"/><stop offset="100%" stop-color="#8b6914"/></linearGradient><linearGradient id="lg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#4ade80"/><stop offset="100%" stop-color="#14532d"/></linearGradient></defs><circle cx="50" cy="50" r="42" fill="url(#sb)"/><g fill="url(#lg)"><path d="M 20 65 Q 15 55 18 45 Q 22 50 25 55 Q 20 58 20 65 Z"/><path d="M 22 70 Q 18 62 22 52 Q 26 58 28 63 Q 24 66 22 70 Z"/><path d="M 26 74 Q 24 66 28 58 Q 31 64 33 69 Q 29 71 26 74 Z"/><path d="M 32 77 Q 31 70 34 63 Q 37 69 38 74 Q 35 76 32 77 Z"/><path d="M 39 79 Q 39 73 41 67 Q 43 73 44 78 Q 41 79 39 79 Z"/></g><g fill="url(#lg)"><path d="M 80 65 Q 85 55 82 45 Q 78 50 75 55 Q 80 58 80 65 Z"/><path d="M 78 70 Q 82 62 78 52 Q 74 58 72 63 Q 76 66 78 70 Z"/><path d="M 74 74 Q 76 66 72 58 Q 69 64 67 69 Q 71 71 74 74 Z"/><path d="M 68 77 Q 69 70 66 63 Q 63 69 62 74 Q 65 76 68 77 Z"/><path d="M 61 79 Q 61 73 59 67 Q 57 73 56 78 Q 59 79 61 79 Z"/></g><path d="M 25 62 L 25 40 L 38 50 L 50 30 L 62 50 L 75 40 L 75 62 Z" fill="url(#cg)" stroke="#fff" stroke-width="0.8"/><circle cx="38" cy="48" r="2.5" fill="#ff4d6d"/><circle cx="50" cy="38" r="2.5" fill="#4dabf7"/><circle cx="62" cy="48" r="2.5" fill="#ffd43b"/></svg>`,
+  gamepad: `<svg viewBox="0 0 100 100"><defs><radialGradient id="sb" cx="40%" cy="35%"><stop offset="0%" stop-color="#e8e8e8"/><stop offset="100%" stop-color="#505050"/></radialGradient><linearGradient id="pg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#3a3a3a"/><stop offset="100%" stop-color="#1a1a1a"/></linearGradient><linearGradient id="lg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#4ade80"/><stop offset="100%" stop-color="#14532d"/></linearGradient></defs><circle cx="50" cy="50" r="42" fill="url(#sb)"/><g fill="url(#lg)"><path d="M 20 65 Q 15 55 18 45 Q 22 50 25 55 Q 20 58 20 65 Z"/><path d="M 22 70 Q 18 62 22 52 Q 26 58 28 63 Q 24 66 22 70 Z"/><path d="M 26 74 Q 24 66 28 58 Q 31 64 33 69 Q 29 71 26 74 Z"/><path d="M 32 77 Q 31 70 34 63 Q 37 69 38 74 Q 35 76 32 77 Z"/><path d="M 39 79 Q 39 73 41 67 Q 43 73 44 78 Q 41 79 39 79 Z"/></g><g fill="url(#lg)"><path d="M 80 65 Q 85 55 82 45 Q 78 50 75 55 Q 80 58 80 65 Z"/><path d="M 78 70 Q 82 62 78 52 Q 74 58 72 63 Q 76 66 78 70 Z"/><path d="M 74 74 Q 76 66 72 58 Q 69 64 67 69 Q 71 71 74 74 Z"/><path d="M 68 77 Q 69 70 66 63 Q 63 69 62 74 Q 65 76 68 77 Z"/><path d="M 61 79 Q 61 73 59 67 Q 57 73 56 78 Q 59 79 61 79 Z"/></g><rect x="25" y="42" width="50" height="22" rx="11" fill="url(#pg)" stroke="#fff" stroke-width="0.8"/><rect x="32" y="49" width="10" height="3" fill="#107C10"/><rect x="35.5" y="45.5" width="3" height="10" fill="#107C10"/><circle cx="62" cy="49" r="2" fill="#ff4d6d"/><circle cx="67" cy="52" r="2" fill="#4dabf7"/><circle cx="57" cy="52" r="2" fill="#ffd43b"/><circle cx="62" cy="55" r="2" fill="#107C10"/></svg>`,
+  music: `<svg viewBox="0 0 100 100"><defs><radialGradient id="sb" cx="40%" cy="35%"><stop offset="0%" stop-color="#e8e8e8"/><stop offset="100%" stop-color="#505050"/></radialGradient><linearGradient id="mg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#a78bfa"/><stop offset="100%" stop-color="#4c1d95"/></linearGradient><linearGradient id="lg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#4ade80"/><stop offset="100%" stop-color="#14532d"/></linearGradient></defs><circle cx="50" cy="50" r="42" fill="url(#sb)"/><g fill="url(#lg)"><path d="M 20 65 Q 15 55 18 45 Q 22 50 25 55 Q 20 58 20 65 Z"/><path d="M 22 70 Q 18 62 22 52 Q 26 58 28 63 Q 24 66 22 70 Z"/><path d="M 26 74 Q 24 66 28 58 Q 31 64 33 69 Q 29 71 26 74 Z"/><path d="M 32 77 Q 31 70 34 63 Q 37 69 38 74 Q 35 76 32 77 Z"/><path d="M 39 79 Q 39 73 41 67 Q 43 73 44 78 Q 41 79 39 79 Z"/></g><g fill="url(#lg)"><path d="M 80 65 Q 85 55 82 45 Q 78 50 75 55 Q 80 58 80 65 Z"/><path d="M 78 70 Q 82 62 78 52 Q 74 58 72 63 Q 76 66 78 70 Z"/><path d="M 74 74 Q 76 66 72 58 Q 69 64 67 69 Q 71 71 74 74 Z"/><path d="M 68 77 Q 69 70 66 63 Q 63 69 62 74 Q 65 76 68 77 Z"/><path d="M 61 79 Q 61 73 59 67 Q 57 73 56 78 Q 59 79 61 79 Z"/></g><path d="M 40 65 L 40 35 L 65 30 L 65 60" fill="none" stroke="url(#mg)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="36" cy="65" rx="7" ry="5" fill="url(#mg)"/><ellipse cx="61" cy="60" rx="7" ry="5" fill="url(#mg)"/></svg>`,
+  fire: `<svg viewBox="0 0 100 100"><defs><radialGradient id="sb" cx="40%" cy="35%"><stop offset="0%" stop-color="#e8e8e8"/><stop offset="100%" stop-color="#505050"/></radialGradient><linearGradient id="fg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#ffd43b"/><stop offset="50%" stop-color="#ff6b00"/><stop offset="100%" stop-color="#c92a2a"/></linearGradient><linearGradient id="lg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#4ade80"/><stop offset="100%" stop-color="#14532d"/></linearGradient></defs><circle cx="50" cy="50" r="42" fill="url(#sb)"/><g fill="url(#lg)"><path d="M 20 65 Q 15 55 18 45 Q 22 50 25 55 Q 20 58 20 65 Z"/><path d="M 22 70 Q 18 62 22 52 Q 26 58 28 63 Q 24 66 22 70 Z"/><path d="M 26 74 Q 24 66 28 58 Q 31 64 33 69 Q 29 71 26 74 Z"/><path d="M 32 77 Q 31 70 34 63 Q 37 69 38 74 Q 35 76 32 77 Z"/><path d="M 39 79 Q 39 73 41 67 Q 43 73 44 78 Q 41 79 39 79 Z"/></g><g fill="url(#lg)"><path d="M 80 65 Q 85 55 82 45 Q 78 50 75 55 Q 80 58 80 65 Z"/><path d="M 78 70 Q 82 62 78 52 Q 74 58 72 63 Q 76 66 78 70 Z"/><path d="M 74 74 Q 76 66 72 58 Q 69 64 67 69 Q 71 71 74 74 Z"/><path d="M 68 77 Q 69 70 66 63 Q 63 69 62 74 Q 65 76 68 77 Z"/><path d="M 61 79 Q 61 73 59 67 Q 57 73 56 78 Q 59 79 61 79 Z"/></g><path d="M 50 25 C 50 25 35 45 35 58 C 35 68 42 75 50 75 C 58 75 65 68 65 58 C 65 45 50 25 50 25 Z" fill="url(#fg)" stroke="#fff" stroke-width="0.8"/><path d="M 50 45 C 50 45 43 55 43 62 C 43 67 46 70 50 70 C 54 70 57 67 57 62 C 57 55 50 45 50 45 Z" fill="#ffd43b" opacity="0.8"/></svg>`,
+  moon: `<svg viewBox="0 0 100 100"><defs><radialGradient id="sb" cx="40%" cy="35%"><stop offset="0%" stop-color="#e8e8e8"/><stop offset="100%" stop-color="#505050"/></radialGradient><linearGradient id="mog" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#e0e7ff"/><stop offset="100%" stop-color="#6366f1"/></linearGradient><linearGradient id="lg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#4ade80"/><stop offset="100%" stop-color="#14532d"/></linearGradient></defs><circle cx="50" cy="50" r="42" fill="url(#sb)"/><g fill="url(#lg)"><path d="M 20 65 Q 15 55 18 45 Q 22 50 25 55 Q 20 58 20 65 Z"/><path d="M 22 70 Q 18 62 22 52 Q 26 58 28 63 Q 24 66 22 70 Z"/><path d="M 26 74 Q 24 66 28 58 Q 31 64 33 69 Q 29 71 26 74 Z"/><path d="M 32 77 Q 31 70 34 63 Q 37 69 38 74 Q 35 76 32 77 Z"/><path d="M 39 79 Q 39 73 41 67 Q 43 73 44 78 Q 41 79 39 79 Z"/></g><g fill="url(#lg)"><path d="M 80 65 Q 85 55 82 45 Q 78 50 75 55 Q 80 58 80 65 Z"/><path d="M 78 70 Q 82 62 78 52 Q 74 58 72 63 Q 76 66 78 70 Z"/><path d="M 74 74 Q 76 66 72 58 Q 69 64 67 69 Q 71 71 74 74 Z"/><path d="M 68 77 Q 69 70 66 63 Q 63 69 62 74 Q 65 76 68 77 Z"/><path d="M 61 79 Q 61 73 59 67 Q 57 73 56 78 Q 59 79 61 79 Z"/></g><path d="M 55 28 A 22 22 0 1 0 55 72 A 16 16 0 1 1 55 28 Z" fill="url(#mog)" stroke="#fff" stroke-width="0.8"/><circle cx="62" cy="38" r="1.5" fill="#fff"/><circle cx="68" cy="50" r="1" fill="#fff"/><circle cx="65" cy="62" r="1.5" fill="#fff"/></svg>`,
+  shield: `<svg viewBox="0 0 100 100"><defs><radialGradient id="sb" cx="40%" cy="35%"><stop offset="0%" stop-color="#e8e8e8"/><stop offset="100%" stop-color="#505050"/></radialGradient><linearGradient id="shg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#4dabf7"/><stop offset="100%" stop-color="#1864ab"/></linearGradient><linearGradient id="lg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#4ade80"/><stop offset="100%" stop-color="#14532d"/></linearGradient></defs><circle cx="50" cy="50" r="42" fill="url(#sb)"/><g fill="url(#lg)"><path d="M 20 65 Q 15 55 18 45 Q 22 50 25 55 Q 20 58 20 65 Z"/><path d="M 22 70 Q 18 62 22 52 Q 26 58 28 63 Q 24 66 22 70 Z"/><path d="M 26 74 Q 24 66 28 58 Q 31 64 33 69 Q 29 71 26 74 Z"/><path d="M 32 77 Q 31 70 34 63 Q 37 69 38 74 Q 35 76 32 77 Z"/><path d="M 39 79 Q 39 73 41 67 Q 43 73 44 78 Q 41 79 39 79 Z"/></g><g fill="url(#lg)"><path d="M 80 65 Q 85 55 82 45 Q 78 50 75 55 Q 80 58 80 65 Z"/><path d="M 78 70 Q 82 62 78 52 Q 74 58 72 63 Q 76 66 78 70 Z"/><path d="M 74 74 Q 76 66 72 58 Q 69 64 67 69 Q 71 71 74 74 Z"/><path d="M 68 77 Q 69 70 66 63 Q 63 69 62 74 Q 65 76 68 77 Z"/><path d="M 61 79 Q 61 73 59 67 Q 57 73 56 78 Q 59 79 61 79 Z"/></g><path d="M 50 25 L 70 35 L 70 55 Q 70 68 50 78 Q 30 68 30 55 L 30 35 Z" fill="url(#shg)" stroke="#fff" stroke-width="0.8"/><path d="M 50 40 L 55 50 L 65 50 L 57 57 L 60 67 L 50 61 L 40 67 L 43 57 L 35 50 L 45 50 Z" fill="#fff" opacity="0.9"/></svg>`
 };
 
 let currentStyle = 'xbox';
+let currentColor = 'green';
 let currentIcon = 'diamond';
+let iconType = 'preset'; // 'preset' или 'custom'
+let customIconUrl = '';
+let customIconBase64 = '';
 const titleInput = document.getElementById('titleInput');
 const subtitleInput = document.getElementById('subtitleInput');
 
 // ===== Стили =====
 document.querySelectorAll('.style-option').forEach(el => {
+  el.onclick = () => { currentStyle = el.dataset.style; document.querySelectorAll('.style-option').forEach(e => e.classList.remove('active')); el.classList.add('active'); updatePreview(); };
+});
+
+// ===== Цвета =====
+document.querySelectorAll('.color-option').forEach(el => {
+  el.onclick = () => { currentColor = el.dataset.color; document.querySelectorAll('.color-option').forEach(e => e.classList.remove('active')); el.classList.add('active'); updatePreview(); };
+});
+
+// ===== Переключатель типа иконки =====
+document.querySelectorAll('.switch-btn').forEach(el => {
   el.onclick = () => {
-    currentStyle = el.dataset.style;
-    document.querySelectorAll('.style-option').forEach(e => e.classList.remove('active'));
+    iconType = el.dataset.type;
+    document.querySelectorAll('.switch-btn').forEach(e => e.classList.remove('active'));
     el.classList.add('active');
+    document.getElementById('presetIconsArea').style.display = iconType === 'preset' ? 'block' : 'none';
+    document.getElementById('customImageArea').classList.toggle('visible', iconType === 'custom');
     updatePreview();
   };
 });
@@ -399,27 +247,60 @@ function initIcons() {
     const el = document.createElement('div');
     el.className = 'icon-option' + (key === currentIcon ? ' active' : '');
     el.innerHTML = ICONS[key];
-    el.onclick = () => {
-      currentIcon = key;
-      document.querySelectorAll('.icon-option').forEach(e => e.classList.remove('active'));
-      el.classList.add('active');
-      updatePreview();
-    };
+    el.title = key;
+    el.onclick = () => { currentIcon = key; document.querySelectorAll('.icon-option').forEach(e => e.classList.remove('active')); el.classList.add('active'); updatePreview(); };
     grid.appendChild(el);
   });
 }
+
+// ===== Загрузка файла =====
+const uploadZone = document.getElementById('uploadZone');
+const fileInput = document.getElementById('fileInput');
+const imagePreview = document.getElementById('imagePreview');
+const imageUrlInput = document.getElementById('imageUrlInput');
+
+uploadZone.onclick = () => fileInput.click();
+fileInput.onchange = (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    customIconBase64 = ev.target.result;
+    customIconUrl = '';
+    imageUrlInput.value = '';
+    imagePreview.src = customIconBase64;
+    imagePreview.classList.add('visible');
+    updatePreview();
+  };
+  reader.readAsDataURL(file);
+};
+imageUrlInput.addEventListener('input', () => {
+  customIconUrl = imageUrlInput.value.trim();
+  customIconBase64 = '';
+  if (customIconUrl) {
+    imagePreview.src = customIconUrl;
+    imagePreview.classList.add('visible');
+  } else {
+    imagePreview.classList.remove('visible');
+  }
+  updatePreview();
+});
 
 // ===== Превью =====
 function updatePreview() {
   const previewBox = document.getElementById('previewBox');
   const preview = document.getElementById('preview');
-  previewBox.className = 'preview-box preview-' + currentStyle;
+  previewBox.className = 'preview-box preview-' + currentStyle + ' preview-' + currentColor;
   preview.className = 'mini-achievement mini-' + currentStyle;
-  document.getElementById('previewIcon').innerHTML = ICONS[currentIcon] || '';
-  const t = titleInput.value.trim();
-  const s = subtitleInput.value.trim();
-  document.getElementById('previewTitle').textContent = t || 'Заголовок ачивки';
-  document.getElementById('previewSub').textContent = s || 'Описание';
+  const iconSlot = document.getElementById('previewIcon');
+  if (iconType === 'custom') {
+    const src = customIconBase64 || customIconUrl;
+    iconSlot.innerHTML = src ? `<img src="${src}" alt="icon">` : '';
+  } else {
+    iconSlot.innerHTML = ICONS[currentIcon] || '';
+  }
+  document.getElementById('previewTitle').textContent = titleInput.value.trim() || 'Заголовок ачивки';
+  document.getElementById('previewSub').textContent = subtitleInput.value.trim() || 'Описание';
 }
 
 titleInput.addEventListener('input', updatePreview);
@@ -430,157 +311,87 @@ function buildLink() {
   const base = window.location.origin + window.location.pathname.replace('create.html', 'index.html');
   const params = new URLSearchParams();
   params.set('style', currentStyle);
-  params.set('icon', currentIcon);
+  params.set('color', currentColor);
+  if (iconType === 'custom') {
+    params.set('icon', 'custom');
+    const src = customIconBase64 || customIconUrl;
+    if (src) params.set('iconUrl', src);
+  } else {
+    params.set('icon', currentIcon);
+  }
   if (titleInput.value.trim()) params.set('title', titleInput.value.trim());
   if (subtitleInput.value.trim()) params.set('subtitle', subtitleInput.value.trim());
-  const qs = params.toString();
-  return base + (qs ? '?' + qs : '');
+  return base + '?' + params.toString();
 }
 
 document.getElementById('copyBtn').onclick = async () => {
   const link = buildLink();
-  try {
-    await navigator.clipboard.writeText(link);
-    showToast('✅ Ссылка скопирована!');
-    const box = document.getElementById('linkBox');
-    box.textContent = link;
-    box.classList.add('visible');
-  } catch (e) {
-    const ta = document.createElement('textarea');
-    ta.value = link;
-    document.body.appendChild(ta);
-    ta.select();
-    document.execCommand('copy');
-    document.body.removeChild(ta);
-    showToast('✅ Ссылка скопирована!');
-  }
+  try { await navigator.clipboard.writeText(link); showToast('✅ Ссылка скопирована!'); } catch (e) { const ta = document.createElement('textarea'); ta.value = link; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); showToast('✅ Ссылка скопирована!'); }
+  const box = document.getElementById('linkBox'); box.textContent = link; box.classList.add('visible');
 };
 
 document.getElementById('saveBtn').onclick = () => {
-  const title = titleInput.value.trim();
-  const subtitle = subtitleInput.value.trim();
-  if (!title && !subtitle) {
-    showToast('⚠️ Заполни хотя бы одно поле');
-    return;
-  }
+  const title = titleInput.value.trim(); const subtitle = subtitleInput.value.trim();
+  if (!title && !subtitle) { showToast('⚠️ Заполни хотя бы одно поле'); return; }
   const collection = JSON.parse(localStorage.getItem('achievements') || '[]');
-  collection.unshift({
-    id: Date.now(),
-    style: currentStyle,
-    icon: currentIcon,
-    title: title || 'Без заголовка',
-    subtitle: subtitle || '',
-    createdAt: new Date().toISOString()
-  });
+  collection.unshift({ id: Date.now(), style: currentStyle, color: currentColor, iconType, icon: currentIcon, iconUrl: customIconBase64 || customIconUrl, title: title || 'Без заголовка', subtitle, createdAt: new Date().toISOString() });
   localStorage.setItem('achievements', JSON.stringify(collection));
-  showToast('💾 Сохранено в коллекцию!');
-  renderCollection();
+  showToast('💾 Сохранено в коллекцию!'); renderCollection();
 };
 
-function deleteItem(id) {
-  let collection = JSON.parse(localStorage.getItem('achievements') || '[]');
-  collection = collection.filter(i => i.id !== id);
-  localStorage.setItem('achievements', JSON.stringify(collection));
-  renderCollection();
-  showToast('🗑️ Удалено');
-}
-
-function openItem(item) {
-  const base = window.location.origin + window.location.pathname.replace('create.html', 'index.html');
-  const params = new URLSearchParams();
-  params.set('style', item.style || 'xbox');
-  params.set('icon', item.icon);
-  if (item.title && item.title !== 'Без заголовка') params.set('title', item.title);
-  if (item.subtitle) params.set('subtitle', item.subtitle);
-  window.open(base + '?' + params.toString(), '_blank');
-}
-
-function copyItemLink(item) {
-  const base = window.location.origin + window.location.pathname.replace('create.html', 'index.html');
-  const params = new URLSearchParams();
-  params.set('style', item.style || 'xbox');
-  params.set('icon', item.icon);
-  if (item.title && item.title !== 'Без заголовка') params.set('title', item.title);
-  if (item.subtitle) params.set('subtitle', item.subtitle);
-  const link = base + '?' + params.toString();
-  navigator.clipboard.writeText(link).then(() => showToast('✅ Ссылка скопирована!'));
-}
+function deleteItem(id) { let c = JSON.parse(localStorage.getItem('achievements') || '[]'); c = c.filter(i => i.id !== id); localStorage.setItem('achievements', JSON.stringify(c)); renderCollection(); showToast('🗑️ Удалено'); }
+function openItem(item) { const base = window.location.origin + window.location.pathname.replace('create.html', 'index.html'); const p = new URLSearchParams(); p.set('style', item.style || 'xbox'); p.set('color', item.color || 'green'); if (item.iconType === 'custom' && item.iconUrl) { p.set('icon', 'custom'); p.set('iconUrl', item.iconUrl); } else { p.set('icon', item.icon || 'diamond'); } if (item.title && item.title !== 'Без заголовка') p.set('title', item.title); if (item.subtitle) p.set('subtitle', item.subtitle); window.open(base + '?' + p.toString(), '_blank'); }
+function copyItemLink(item) { const base = window.location.origin + window.location.pathname.replace('create.html', 'index.html'); const p = new URLSearchParams(); p.set('style', item.style || 'xbox'); p.set('color', item.color || 'green'); if (item.iconType === 'custom' && item.iconUrl) { p.set('icon', 'custom'); p.set('iconUrl', item.iconUrl); } else { p.set('icon', item.icon || 'diamond'); } if (item.title && item.title !== 'Без заголовка') p.set('title', item.title); if (item.subtitle) p.set('subtitle', item.subtitle); navigator.clipboard.writeText(base + '?' + p.toString()).then(() => showToast('✅ Ссылка скопирована!')); }
 
 function renderCollection() {
   const list = document.getElementById('collectionList');
-  const collection = JSON.parse(localStorage.getItem('achievements') || '[]');
-  if (collection.length === 0) {
-    list.innerHTML = '<div class="empty">Коллекция пуста. Создай первую ачивку! 🎯</div>';
-    return;
-  }
+  const c = JSON.parse(localStorage.getItem('achievements') || '[]');
+  if (c.length === 0) { list.innerHTML = '<div class="empty">Коллекция пуста. Создай первую ачивку! 🎯</div>'; return; }
   list.className = 'collection-list';
-  list.innerHTML = collection.map(item => `
-    <div class="collection-item">
-      <div class="mini-icon" style="position:static;transform:none;width:40px;height:40px;flex-shrink:0;">
-        ${ICONS[item.icon] || ICONS.diamond}
-      </div>
-      <div class="collection-info">
-        <div class="collection-title">${escapeHtml(item.title)}</div>
-        ${item.subtitle ? `<div class="collection-sub">${escapeHtml(item.subtitle)}</div>` : ''}
-      </div>
-      <div class="collection-actions">
-        <button class="icon-btn" onclick='openItem(${JSON.stringify(item).replace(/'/g, "\\'")})' title="Открыть">👁️</button>
-        <button class="icon-btn" onclick='copyItemLink(${JSON.stringify(item).replace(/'/g, "\\'")})' title="Скопировать">📋</button>
-        <button class="icon-btn danger" onclick="deleteItem(${item.id})" title="Удалить">🗑️</button>
-      </div>
-    </div>
-  `).join('');
+  list.innerHTML = c.map(item => {
+    let iconHtml = '';
+    if (item.iconType === 'custom' && item.iconUrl) iconHtml = `<img src="${item.iconUrl}" style="width:100%;height:100%;object-fit:cover">`;
+    else iconHtml = ICONS[item.icon] || ICONS.diamond;
+    return `<div class="collection-item"><div class="mini-icon" style="position:static;transform:none;width:40px;height:40px;flex-shrink:0">${iconHtml}</div><div class="collection-info"><div class="collection-title">${escapeHtml(item.title)}</div>${item.subtitle ? `<div class="collection-sub">${escapeHtml(item.subtitle)}</div>` : ''}</div><div class="collection-actions"><button class="icon-btn" onclick='openItem(${JSON.stringify(item).replace(/'/g,"\\'")})' title="Открыть">👁️</button><button class="icon-btn" onclick='copyItemLink(${JSON.stringify(item).replace(/'/g,"\\'")})' title="Скопировать">📋</button><button class="icon-btn danger" onclick="deleteItem(${item.id})" title="Удалить">🗑️</button></div></div>`;
+  }).join('');
 }
 
 const TEMPLATES = [
-  { style: 'xbox', icon: 'diamond', title: 'Жизненное достижение получено!', subtitle: 'Прийти на учебу единственным из класса' },
-  { style: 'steam', icon: 'diamond', title: 'Достижение разблокировано', subtitle: 'Пройти игру на максимальной сложности' },
-  { style: 'playstation', icon: 'diamond', title: 'Трофей получен', subtitle: 'Собрать все коллекционные предметы' }
+  { style: 'xbox', color: 'green', icon: 'diamond', title: 'Жизненное достижение получено!', subtitle: 'Прийти на учебу единственным из класса' },
+  { style: 'steam', color: 'blue', icon: 'trophy', title: 'Достижение разблокировано', subtitle: 'Пройти игру на максимальной сложности' },
+  { style: 'playstation', color: 'blue', icon: 'shield', title: 'Трофей получен', subtitle: 'Собрать все коллекционные предметы' },
+  { style: 'xbox', color: 'red', icon: 'fire', title: 'Горящая серия!', subtitle: '7 дней подряд без пропусков' },
+  { style: 'steam', color: 'purple', icon: 'music', title: 'Саундтрек жизни', subtitle: 'Послушать альбом от начала до конца' },
+  { style: 'playstation', color: 'gold', icon: 'crown', title: 'Королевский статус', subtitle: 'Достичь максимального уровня' }
 ];
 
 function renderTemplates() {
   const list = document.getElementById('templateList');
-  list.innerHTML = TEMPLATES.map((t, i) => `
-    <div class="template-item" onclick="applyTemplate(${i})">
-      <div class="template-icon">${ICONS[t.icon] ? ICONS[t.icon].replace('<svg', '<svg style="width:32px;height:32px"') : '🎯'}</div>
-      <div class="template-info">
-        <div class="template-title">${escapeHtml(t.title)}</div>
-        <div class="template-sub">${escapeHtml(t.subtitle)}</div>
-      </div>
-    </div>
-  `).join('');
+  list.innerHTML = TEMPLATES.map((t, i) => `<div class="template-item" onclick="applyTemplate(${i})"><div class="template-icon">${ICONS[t.icon] ? ICONS[t.icon].replace('<svg','<svg style="width:32px;height:32px"') : '🎯'}</div><div class="template-info"><div class="template-title">${escapeHtml(t.title)}</div><div class="template-sub">${escapeHtml(t.subtitle)}</div></div></div>`).join('');
 }
 
 function applyTemplate(i) {
   const t = TEMPLATES[i];
-  currentStyle = t.style;
-  currentIcon = t.icon;
-  titleInput.value = t.title;
-  subtitleInput.value = t.subtitle;
+  currentStyle = t.style; currentColor = t.color; currentIcon = t.icon; iconType = 'preset';
+  titleInput.value = t.title; subtitleInput.value = t.subtitle;
   document.querySelectorAll('.style-option').forEach(e => e.classList.remove('active'));
   document.querySelector(`.style-option[data-style="${t.style}"]`).classList.add('active');
+  document.querySelectorAll('.color-option').forEach(e => e.classList.remove('active'));
+  document.querySelector(`.color-option[data-color="${t.color}"]`).classList.add('active');
+  document.querySelectorAll('.switch-btn').forEach(e => e.classList.remove('active'));
+  document.querySelector('.switch-btn[data-type="preset"]').classList.add('active');
+  document.getElementById('presetIconsArea').style.display = 'block';
+  document.getElementById('customImageArea').classList.remove('visible');
   document.querySelectorAll('.icon-option').forEach(e => e.classList.remove('active'));
-  document.querySelectorAll('.icon-option')[Object.keys(ICONS).indexOf(t.icon)].classList.add('active');
-  updatePreview();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-  showToast('✨ Шаблон применён!');
+  const idx = Object.keys(ICONS).indexOf(t.icon);
+  if (idx >= 0) document.querySelectorAll('.icon-option')[idx].classList.add('active');
+  updatePreview(); window.scrollTo({ top: 0, behavior: 'smooth' }); showToast('✨ Шаблон применён!');
 }
 
-function escapeHtml(s) {
-  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-}
+function escapeHtml(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2500); }
 
-function showToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 2500);
-}
-
-initIcons();
-renderTemplates();
-renderCollection();
-updatePreview();
+initIcons(); renderTemplates(); renderCollection(); updatePreview();
 </script>
 </body>
 </html>
