@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Жизненное достижение получено!</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -67,14 +67,16 @@
     transform: translate(-50%, -50%);
     display: flex;
     align-items: center;
+    width: 90%;
+    max-width: 700px;
   }
 
   .achievement {
     position: relative;
     display: flex;
     align-items: center;
-    height: 90px;
-    padding: 0 30px 0 90px;
+    min-height: 90px;
+    padding: 18px 30px 18px 100px;
     background: linear-gradient(180deg, #1a6b1a 0%, #0d4a0d 40%, #0a3a0a 100%);
     border-radius: 45px;
     box-shadow:
@@ -86,8 +88,7 @@
     transform: scaleX(0);
     transform-origin: left center;
     animation: pillExpand 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 1s forwards;
-    min-width: 520px;
-    max-width: 85vw;
+    width: 100%;
   }
 
   .achievement::before {
@@ -128,13 +129,14 @@
   /* === ИКОНКА (медаль с бриллиантом) === */
   .icon-container {
     position: absolute;
-    left: 0;
+    left: 10px;
     top: 50%;
     transform: translateY(-50%);
-    width: 90px;
-    height: 90px;
+    width: 70px;
+    height: 70px;
     z-index: 2;
     animation: containerGlow 2.5s ease-in-out 1.5s infinite;
+    flex-shrink: 0;
   }
 
   @keyframes containerGlow {
@@ -143,8 +145,8 @@
   }
 
   .icon {
-    width: 90px;
-    height: 90px;
+    width: 100%;
+    height: 100%;
     opacity: 0;
     transform: scale(0) rotate(-180deg);
     animation: iconAppear 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s forwards;
@@ -155,7 +157,6 @@
     100% { opacity: 1; transform: scale(1) rotate(0deg); }
   }
 
-  /* Искры бриллианта */
   .sparkle {
     transform-origin: center;
     transform-box: fill-box;
@@ -169,19 +170,22 @@
   }
 
   /* === ТЕКСТ === */
-  .text { flex: 1; min-width: 0; padding-left: 10px; }
+  .text {
+    flex: 1;
+    min-width: 0;
+    padding-left: 10px;
+  }
   .title {
     font-size: 22px;
     font-weight: 600;
     color: #fff;
-    line-height: 1.3;
+    line-height: 1.25;
     text-shadow: 0 2px 4px rgba(0,0,0,0.5);
     opacity: 0;
     transform: translateY(10px);
     animation: textFadeIn 0.5s ease 1.4s forwards;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
   }
   .subtitle {
     font-size: 18px;
@@ -192,9 +196,9 @@
     opacity: 0;
     transform: translateY(10px);
     animation: textFadeIn 0.5s ease 1.6s forwards;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    margin-top: 4px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
   }
 
   @keyframes textFadeIn {
@@ -210,13 +214,53 @@
     to { opacity: 0; transform: scale(0) rotate(180deg); }
   }
 
-  /* === АДАПТИВ === */
+  /* === МОБИЛЬНАЯ АДАПТАЦИЯ === */
   @media (max-width: 600px) {
-    .achievement { min-width: 0; width: calc(100vw - 40px); height: 80px; padding: 0 20px 0 75px; border-radius: 40px; }
-    .icon-container { width: 75px; height: 75px; }
-    .icon { width: 75px; height: 75px; }
-    .title { font-size: 16px; }
-    .subtitle { font-size: 13px; }
+    .achievement-wrapper {
+      width: 95%;
+      max-width: none;
+    }
+    .achievement {
+      min-height: 80px;
+      padding: 14px 20px 14px 80px;
+      border-radius: 40px;
+    }
+    .achievement::before {
+      border-radius: 40px 40px 0 0;
+    }
+    .icon-container {
+      left: 8px;
+      width: 62px;
+      height: 62px;
+    }
+    .title {
+      font-size: 17px;
+    }
+    .subtitle {
+      font-size: 14px;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .achievement {
+      padding: 12px 16px 12px 70px;
+      border-radius: 35px;
+    }
+    .achievement::before {
+      border-radius: 35px 35px 0 0;
+    }
+    .icon-container {
+      width: 54px;
+      height: 54px;
+      left: 6px;
+    }
+    .title {
+      font-size: 15px;
+    }
+    .subtitle {
+      font-size: 12px;
+      margin-top: 2px;
+    }
   }
 </style>
 </head>
@@ -255,12 +299,10 @@
           </filter>
         </defs>
 
-        <!-- Серебряный круг -->
         <circle cx="50" cy="50" r="42" fill="url(#silverBg)" filter="url(#iconShadow)"/>
         <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
         <circle cx="50" cy="50" r="38" fill="none" stroke="rgba(0,0,0,0.3)" stroke-width="1"/>
 
-        <!-- Лавровый венок (левая ветвь) -->
         <g fill="url(#laurelGrad)" filter="url(#iconShadow)">
           <path d="M 20 65 Q 15 55 18 45 Q 22 50 25 55 Q 20 58 20 65 Z"/>
           <path d="M 22 70 Q 18 62 22 52 Q 26 58 28 63 Q 24 66 22 70 Z"/>
@@ -268,7 +310,6 @@
           <path d="M 32 77 Q 31 70 34 63 Q 37 69 38 74 Q 35 76 32 77 Z"/>
           <path d="M 39 79 Q 39 73 41 67 Q 43 73 44 78 Q 41 79 39 79 Z"/>
         </g>
-        <!-- Лавровый венок (правая ветвь) -->
         <g fill="url(#laurelGrad)" filter="url(#iconShadow)">
           <path d="M 80 65 Q 85 55 82 45 Q 78 50 75 55 Q 80 58 80 65 Z"/>
           <path d="M 78 70 Q 82 62 78 52 Q 74 58 72 63 Q 76 66 78 70 Z"/>
@@ -277,23 +318,14 @@
           <path d="M 61 79 Q 61 73 59 67 Q 57 73 56 78 Q 59 79 61 79 Z"/>
         </g>
 
-        <!-- БРИЛЛИАНТ -->
         <g filter="url(#iconShadow)">
-          <!-- Корона (верх) -->
           <polygon points="38,30 62,30 72,48 28,48" fill="url(#gemGrad)"/>
-          <!-- Левый верхний фасет -->
           <polygon points="38,30 28,48 42,48" fill="url(#gemGrad2)" opacity="0.85"/>
-          <!-- Правый верхний фасет -->
           <polygon points="62,30 72,48 58,48" fill="url(#gemGrad2)" opacity="0.85"/>
-          <!-- Центральный верхний фасет -->
           <polygon points="38,30 62,30 58,48 42,48" fill="#ffffff" opacity="0.9"/>
-          <!-- Павлион (низ) -->
           <polygon points="28,48 72,48 50,74" fill="url(#gemGrad)"/>
-          <!-- Левый нижний фасет -->
           <polygon points="28,48 50,48 50,74" fill="url(#gemGrad2)" opacity="0.8"/>
-          <!-- Правый нижний фасет -->
           <polygon points="72,48 50,48 50,74" fill="#ffffff" opacity="0.55"/>
-          <!-- Обводка -->
           <polygon points="38,30 62,30 72,48 50,74 28,48"
                    fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="1.2" stroke-linejoin="round"/>
           <line x1="28" y1="48" x2="72" y2="48" stroke="rgba(255,255,255,0.7)" stroke-width="0.8"/>
@@ -303,7 +335,6 @@
           <line x1="58" y1="48" x2="50" y2="74" stroke="rgba(255,255,255,0.5)" stroke-width="0.6"/>
         </g>
 
-        <!-- Искры -->
         <g fill="#ffffff">
           <path class="sparkle" d="M 32 34 L 33.5 38.5 L 38 40 L 33.5 41.5 L 32 46 L 30.5 41.5 L 26 40 L 30.5 38.5 Z"/>
           <path class="sparkle s2" d="M 68 56 L 69 59 L 72 60 L 69 61 L 68 64 L 67 61 L 64 60 L 67 59 Z"/>
@@ -319,7 +350,6 @@
 </div>
 
 <script>
-  // ===== Параметры из URL (опционально) =====
   const params = new URLSearchParams(window.location.search);
   const decode = (v, fallback) => v ? decodeURIComponent(v) : fallback;
 
@@ -328,7 +358,6 @@
   document.getElementById('subtitle').textContent =
     decode(params.get('subtitle'), 'Прийти на учебу единственным из класса');
 
-  // ===== Лучи на фоне =====
   (function createRays() {
     const rays = document.getElementById('rays');
     const count = 24;
@@ -342,7 +371,6 @@
     }
   })();
 
-  // ===== Звук =====
   function playMythicSound() {
     try {
       const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -410,7 +438,6 @@
 
   setTimeout(playMythicSound, 400);
 
-  // ===== УХОД ЧЕРЕЗ 15 СЕКУНД =====
   setTimeout(() => {
     document.getElementById('wrapper').classList.add('hide');
   }, 15000);
