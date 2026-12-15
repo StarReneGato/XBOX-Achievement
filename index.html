@@ -4,16 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Achievement Creator</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body {
-    height: 100%;
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    color: #fff;
-  }
+  html, body { height: 100%; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; color: #fff; }
 
-  /* ===== РЕЖИМ АЧИВКИ ===== */
   body.achievement-mode { overflow: hidden; }
   body.achievement-mode.color-green { background: radial-gradient(ellipse at 50% 50%, #1a2a1a 0%, #0a0e0a 60%, #050805 100%); }
   body.achievement-mode.color-blue { background: radial-gradient(ellipse at 50% 50%, #1a2a3a 0%, #0a0e1a 60%, #050810 100%); }
@@ -41,158 +35,32 @@
   @keyframes raysFadeIn { to { opacity: 1; } }
   @keyframes raysFadeOut { to { opacity: 0; } }
 
-  .achievement-wrapper { position: fixed; display: flex; align-items: center; width: 90%; max-width: 700px; }
+  .achievement-wrapper { position: fixed; display: flex; align-items: center; }
 
-  /* XBOX 360 СТИЛЬ */
-  body.xbox .achievement-wrapper {
-    top: auto;
-    bottom: 30px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: auto;
-    max-width: 420px;
-  }
-  body.xbox .achievement {
-    display: flex;
-    align-items: center;
-    min-height: 64px;
-    padding: 10px 20px 10px 10px;
-    background: linear-gradient(180deg, #4a4a4a 0%, #2a2a2a 50%, #1a1a1a 100%);
-    border-radius: 32px;
-    border: 2px solid #555;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1);
-    opacity: 0;
-    transform: translateY(100px) scale(0.5);
-    animation: xbox360Appear 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s forwards;
-    width: 100%;
-    position: relative;
-  }
-  @keyframes xbox360Appear {
-    0% { opacity: 0; transform: translateY(100px) scale(0.5); }
-    100% { opacity: 1; transform: translateY(0) scale(1); }
-  }
-  @keyframes xbox360Disappear {
-    0% { opacity: 1; transform: translateY(0) scale(1); }
-    100% { opacity: 0; transform: translateY(100px) scale(0.5); }
-  }
-  body.xbox .icon-container {
-    position: relative;
-    left: 0;
-    top: 0;
-    transform: none;
-    width: 48px;
-    height: 48px;
-    flex-shrink: 0;
-    background: radial-gradient(circle at 30% 30%, #5cbf2a, #2d8a1a);
-    border-radius: 50%;
-    border: 2px solid #7dd84a;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-right: 12px;
-    animation: none;
-  }
-  body.xbox .icon {
-    width: 28px;
-    height: 28px;
-    opacity: 1;
-    transform: none;
-    animation: none;
-  }
-  body.xbox .icon-img {
-    width: 28px;
-    height: 28px;
-    opacity: 1;
-    transform: none;
-    animation: none;
-  }
-  body.xbox .text {
-    padding-left: 0;
-  }
-  body.xbox .title {
-    font-size: 13px;
-    font-weight: 400;
-    color: #ccc;
-    margin-bottom: 2px;
-    opacity: 1;
-    transform: none;
-    animation: none;
-  }
-  body.xbox .subtitle {
-    font-size: 18px;
-    font-weight: 700;
-    color: #fff;
-    margin-top: 0;
-    opacity: 1;
-    transform: none;
-    animation: none;
-  }
+  /* XBOX 360 */
+  body.xbox .achievement-wrapper { bottom: 30px; left: 50%; transform: translateX(-50%); width: auto; max-width: 440px; }
+  body.xbox .achievement { display: flex; align-items: center; min-height: 64px; padding: 10px 24px 10px 10px; background: linear-gradient(180deg, #4a4a4a 0%, #2a2a2a 50%, #1a1a1a 100%); border-radius: 32px; border: 2px solid #555; box-shadow: 0 4px 20px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1); opacity: 0; transform: translateY(100px) scale(0.5); animation: xbox360Appear 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s forwards; width: 100%; position: relative; }
+  @keyframes xbox360Appear { 0% { opacity: 0; transform: translateY(100px) scale(0.5); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+  @keyframes xbox360Disappear { 0% { opacity: 1; transform: translateY(0) scale(1); } 100% { opacity: 0; transform: translateY(100px) scale(0.5); } }
+  body.xbox .icon-container { position: relative; left: 0; top: 0; transform: none; width: 48px; height: 48px; flex-shrink: 0; background: radial-gradient(circle at 30% 30%, #5cbf2a, #2d8a1a); border-radius: 50%; border: 2px solid #7dd84a; box-shadow: 0 2px 8px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center; margin-right: 14px; animation: none; }
+  body.xbox .icon, body.xbox .icon-img { width: 28px; height: 28px; opacity: 1; transform: none; animation: none; }
+  body.xbox .text { padding-left: 0; }
+  body.xbox .title { font-size: 13px; font-weight: 400; color: #ccc; margin-bottom: 2px; opacity: 1; transform: none; animation: none; }
+  body.xbox .subtitle { font-size: 18px; font-weight: 700; color: #fff; margin-top: 0; opacity: 1; transform: none; animation: none; }
 
-  /* STEAM СТИЛЬ */
-  body.steam .achievement-wrapper {
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-  }
-  body.steam .achievement {
-    display: flex;
-    align-items: center;
-    min-height: 85px;
-    padding: 16px 24px 16px 90px;
-    background: linear-gradient(180deg, #1b2838, #0e1621);
-    border-radius: 8px;
-    border: 1px solid rgba(103,193,245,0.3);
-    box-shadow: 0 0 0 1px rgba(0,0,0,0.5), 0 10px 40px rgba(0,0,0,0.6), 0 0 40px rgba(103,193,245,0.2);
-    opacity: 0;
-    transform: translateX(-100px);
-    animation: steamSlide 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.5s forwards;
-    width: 100%;
-    position: relative;
-  }
-  @keyframes steamSlide {
-    0% { opacity: 0; transform: translateX(-100px); }
-    70% { transform: translateX(10px); }
-    100% { opacity: 1; transform: translateX(0); }
-  }
-  @keyframes steamSlideOut {
-    0% { opacity: 1; transform: translateX(0); }
-    100% { opacity: 0; transform: translateX(100px); }
-  }
+  /* STEAM */
+  body.steam .achievement-wrapper { top: 50%; left: 50%; transform: translate(-50%, -50%); width: 90%; max-width: 700px; }
+  body.steam .achievement { display: flex; align-items: center; min-height: 85px; padding: 16px 24px 16px 90px; background: linear-gradient(180deg, #1b2838, #0e1621); border-radius: 8px; border: 1px solid rgba(103,193,245,0.3); box-shadow: 0 10px 40px rgba(0,0,0,0.6), 0 0 40px rgba(103,193,245,0.2); opacity: 0; transform: translateX(-100px); animation: steamSlide 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.5s forwards; width: 100%; position: relative; }
+  @keyframes steamSlide { 0% { opacity: 0; transform: translateX(-100px); } 70% { transform: translateX(10px); } 100% { opacity: 1; transform: translateX(0); } }
+  @keyframes steamSlideOut { 0% { opacity: 1; transform: translateX(0); } 100% { opacity: 0; transform: translateX(100px); } }
   body.steam .achievement::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 50%; background: linear-gradient(180deg, rgba(103,193,245,0.1), transparent); border-radius: 8px 8px 0 0; pointer-events: none; }
   body.steam .achievement::after { content: ''; position: absolute; top: 0; left: -100%; width: 60%; height: 100%; background: linear-gradient(90deg, transparent, rgba(103,193,245,0.15), transparent); animation: shine 1.2s ease 1.5s forwards; pointer-events: none; }
 
-  /* PLAYSTATION СТИЛЬ */
-  body.playstation .achievement-wrapper {
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-  }
-  body.playstation .achievement {
-    display: flex;
-    align-items: center;
-    min-height: 80px;
-    padding: 16px 24px 16px 90px;
-    background: linear-gradient(180deg, rgba(0,48,135,0.9), rgba(0,30,80,0.9));
-    border-radius: 12px;
-    border: 1px solid rgba(255,255,255,0.2);
-    box-shadow: 0 0 0 1px rgba(0,0,0,0.5), 0 10px 40px rgba(0,0,0,0.6), 0 0 50px rgba(0,48,135,0.4);
-    opacity: 0;
-    transform: translateY(-80px);
-    animation: psDrop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.4s forwards;
-    width: 100%;
-    position: relative;
-    backdrop-filter: blur(10px);
-  }
-  @keyframes psDrop {
-    0% { opacity: 0; transform: translateY(-80px); }
-    60% { transform: translateY(10px); }
-    100% { opacity: 1; transform: translateY(0); }
-  }
-  @keyframes psDropOut {
-    0% { opacity: 1; transform: translateY(0); }
-    100% { opacity: 0; transform: translateY(80px); }
-  }
+  /* PLAYSTATION */
+  body.playstation .achievement-wrapper { top: 50%; left: 50%; transform: translate(-50%, -50%); width: 90%; max-width: 700px; }
+  body.playstation .achievement { display: flex; align-items: center; min-height: 80px; padding: 16px 24px 16px 90px; background: linear-gradient(180deg, rgba(0,48,135,0.95), rgba(0,30,80,0.95)); border-radius: 12px; border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 10px 40px rgba(0,0,0,0.6), 0 0 50px rgba(0,48,135,0.4); opacity: 0; transform: translateY(-80px); animation: psDrop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.4s forwards; width: 100%; position: relative; }
+  @keyframes psDrop { 0% { opacity: 0; transform: translateY(-80px); } 60% { transform: translateY(10px); } 100% { opacity: 1; transform: translateY(0); } }
+  @keyframes psDropOut { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(80px); } }
   body.playstation .achievement::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 50%; background: linear-gradient(180deg, rgba(255,255,255,0.1), transparent); border-radius: 12px 12px 0 0; pointer-events: none; }
   body.playstation .achievement::after { content: ''; position: absolute; top: 0; left: -100%; width: 60%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent); animation: shine 1.2s ease 1.5s forwards; pointer-events: none; }
 
@@ -224,31 +92,27 @@
   .hide.steam .achievement { animation: steamSlideOut 0.5s ease forwards; }
   .hide.playstation .achievement { animation: psDropOut 0.5s ease forwards; }
   .hide .icon, .hide .icon-img { animation: iconDisappear 0.4s ease forwards; }
-  .hide .icon-container { animation: none; filter: none; }
   @keyframes iconDisappear { to { opacity: 0; transform: scale(0) rotate(180deg); } }
 
   .create-btn { position: fixed; padding: 10px 18px; background: rgba(16,124,16,0.9); color: #fff; border: 1px solid rgba(255,255,255,0.2); border-radius: 20px; font-size: 13px; font-weight: 600; text-decoration: none; cursor: pointer; opacity: 0; animation: textFadeIn 0.5s ease 2s forwards; transition: background 0.2s; z-index: 100; }
   .create-btn:hover { background: rgba(16,180,16,1); }
-  .create-btn.hidden { display: none; }
-  body.xbox .create-btn { top: 20px; right: 20px; bottom: auto; }
+  body.xbox .create-btn { top: 20px; right: 20px; }
   body.steam .create-btn, body.playstation .create-btn { bottom: 20px; right: 20px; }
 
   @media (max-width: 600px) {
-    .achievement-wrapper { width: 95%; max-width: none; }
     body.xbox .achievement { min-height: 58px; padding: 8px 16px 8px 8px; border-radius: 29px; }
     body.xbox .icon-container { width: 42px; height: 42px; margin-right: 10px; }
     body.xbox .icon, body.xbox .icon-img { width: 24px; height: 24px; }
     body.xbox .title { font-size: 11px; }
     body.xbox .subtitle { font-size: 15px; }
-    body.steam .achievement { min-height: 75px; padding: 12px 18px 12px 75px; }
-    body.playstation .achievement { min-height: 75px; padding: 12px 18px 12px 75px; }
+    body.steam .achievement, body.playstation .achievement { min-height: 75px; padding: 12px 18px 12px 75px; }
     body.steam .icon-container, body.playstation .icon-container { left: 8px; width: 62px; height: 62px; }
     body.steam .title, body.playstation .title { font-size: 17px; }
     body.steam .subtitle, body.playstation .subtitle { font-size: 14px; }
     .create-btn { padding: 8px 14px; font-size: 12px; }
   }
 
-  /* ===== РЕЖИМ КОНСТРУКТОРА ===== */
+  /* ===== КОНСТРУКТОР ===== */
   body.creator-mode { min-height: 100vh; background: radial-gradient(ellipse at 50% 0%, #1a2a1a 0%, #0a0e0a 60%, #050805 100%); padding: 30px 20px 60px; }
   .creator-container { max-width: 700px; margin: 0 auto; }
   .creator-header { text-align: center; margin-bottom: 30px; }
@@ -318,11 +182,8 @@
   .mini-xbox .mini-icon svg, .mini-xbox .mini-icon img { width: 28px; height: 28px; }
   .mini-xbox .mini-title { font-size: 13px; font-weight: 400; color: #ccc; margin-bottom: 2px; }
   .mini-xbox .mini-subtitle { font-size: 18px; font-weight: 700; color: #fff; margin-top: 0; }
-
   .mini-steam { min-height: 65px; padding: 12px 20px 12px 75px; background: linear-gradient(180deg, #1b2838, #0e1621); border-radius: 6px; border: 1px solid rgba(103,193,245,0.3); box-shadow: 0 10px 30px rgba(0,0,0,0.6); }
-  .mini-steam::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 50%; background: linear-gradient(180deg, rgba(103,193,245,0.1), transparent); border-radius: 6px 6px 0 0; }
-  .mini-playstation { min-height: 65px; padding: 12px 20px 12px 75px; background: linear-gradient(180deg, rgba(0,48,135,0.9), rgba(0,30,80,0.9)); border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 10px 30px rgba(0,0,0,0.6); backdrop-filter: blur(10px); }
-  .mini-playstation::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 50%; background: linear-gradient(180deg, rgba(255,255,255,0.1), transparent); border-radius: 10px 10px 0 0; }
+  .mini-playstation { min-height: 65px; padding: 12px 20px 12px 75px; background: linear-gradient(180deg, rgba(0,48,135,0.9), rgba(0,30,80,0.9)); border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 10px 30px rgba(0,0,0,0.6); }
   .mini-icon { position: absolute; left: 8px; top: 50%; transform: translateY(-50%); width: 54px; height: 54px; overflow: hidden; border-radius: 50%; }
   .mini-icon svg, .mini-icon img { width: 100%; height: 100%; object-fit: cover; }
   .mini-text { flex: 1; min-width: 0; }
@@ -360,13 +221,11 @@
     .creator-card { padding: 18px; }
     .btn { min-width: 120px; padding: 10px 14px; font-size: 13px; }
     .style-grid { grid-template-columns: 1fr; }
-    .color-grid { grid-template-columns: repeat(5, 1fr); }
   }
 </style>
 </head>
 <body>
 
-<!-- ===== РЕЖИМ АЧИВКИ ===== -->
 <div id="achievementMode" style="display:none">
   <div class="rays" id="rays"></div>
   <div class="glow"></div>
@@ -382,7 +241,6 @@
   <a class="create-btn" id="createBtn" href="?">✨ Создать свою</a>
 </div>
 
-<!-- ===== РЕЖИМ КОНСТРУКТОРА ===== -->
 <div id="creatorMode" style="display:none">
   <div class="creator-container">
     <div class="creator-header">
@@ -431,12 +289,12 @@
         </div>
       </div>
       <div class="creator-field">
-        <label for="titleInput">Заголовок <span id="titleHint" style="color:#666;font-size:11px">(мелкий текст сверху для Xbox)</span></label>
+        <label for="titleInput">Заголовок (мелкий текст сверху)</label>
         <input type="text" id="titleInput" placeholder="Achievement unlocked" maxlength="80">
       </div>
       <div class="creator-field">
-        <label for="subtitleInput">Название ачивки <span id="subtitleHint" style="color:#666;font-size:11px">(крупный текст)</span></label>
-        <textarea id="subtitleInput" placeholder="0G - Achievement" maxlength="200"></textarea>
+        <label for="subtitleInput">Название ачивки (крупный текст)</label>
+        <textarea id="subtitleInput" placeholder="Прийти на учебу единственным из класса" maxlength="200"></textarea>
       </div>
       <div class="preview-box preview-xbox" id="previewBox">
         <div class="mini-achievement mini-xbox" id="preview">
@@ -462,8 +320,30 @@
 </div>
 
 <script>
-const params = new URLSearchParams(window.location.search);
-const isAchievementMode = params.has('title') || params.has('subtitle') || params.has('style') || params.has('icon') || params.has('color') || params.has('iconUrl');
+var params = new URLSearchParams(window.location.search);
+var isAchievementMode = params.has('title') || params.has('subtitle') || params.has('style') || params.has('icon') || params.has('color') || params.has('iconUrl');
+
+var ICONS = {
+  diamond: '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="sb" cx="40%" cy="35%"><stop offset="0%" stop-color="#e8e8e8"/><stop offset="100%" stop-color="#505050"/></radialGradient><linearGradient id="gg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fff"/><stop offset="100%" stop-color="#8aa8b8"/></linearGradient><linearGradient id="lg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#4ade80"/><stop offset="100%" stop-color="#14532d"/></linearGradient></defs><circle cx="50" cy="50" r="42" fill="url(#sb)"/><g fill="url(#lg)"><path d="M 20 65 Q 15 55 18 45 Q 22 50 25 55 Q 20 58 20 65 Z"/><path d="M 22 70 Q 18 62 22 52 Q 26 58 28 63 Q 24 66 22 70 Z"/><path d="M 26 74 Q 24 66 28 58 Q 31 64 33 69 Q 29 71 26 74 Z"/><path d="M 32 77 Q 31 70 34 63 Q 37 69 38 74 Q 35 76 32 77 Z"/><path d="M 39 79 Q 39 73 41 67 Q 43 73 44 78 Q 41 79 39 79 Z"/></g><g fill="url(#lg)"><path d="M 80 65 Q 85 55 82 45 Q 78 50 75 55 Q 80 58 80 65 Z"/><path d="M 78 70 Q 82 62 78 52 Q 74 58 72 63 Q 76 66 78 70 Z"/><path d="M 74 74 Q 76 66 72 58 Q 69 64 67 69 Q 71 71 74 74 Z"/><path d="M 68 77 Q 69 70 66 63 Q 63 69 62 74 Q 65 76 68 77 Z"/><path d="M 61 79 Q 61 73 59 67 Q 57 73 56 78 Q 59 79 61 79 Z"/></g><polygon points="38,30 62,30 72,48 50,74 28,48" fill="url(#gg)" stroke="#fff" stroke-width="1"/><line x1="28" y1="48" x2="72" y2="48" stroke="#fff" stroke-width="0.8"/><g fill="#fff"><path d="M 32 34 L 33.5 38.5 L 38 40 L 33.5 41.5 L 32 46 L 30.5 41.5 L 26 40 L 30.5 38.5 Z"/><path d="M 68 56 L 69 59 L 72 60 L 69 61 L 68 64 L 67 61 L 64 60 L 67 59 Z"/></g></svg>',
+  trophy: '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="sb" cx="40%" cy="35%"><stop offset="0%" stop-color="#e8e8e8"/><stop offset="100%" stop-color="#505050"/></radialGradient><linearGradient id="tg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#fff"/><stop offset="100%" stop-color="#d0d0d0"/></linearGradient></defs><circle cx="50" cy="50" r="42" fill="url(#sb)"/><g fill="url(#tg)"><path d="M 35 30 L 65 30 L 65 50 Q 65 60 50 62 Q 35 60 35 50 Z"/><rect x="46" y="62" width="8" height="6"/><path d="M 40 68 L 60 68 L 62 74 L 38 74 Z"/></g><path d="M 35 35 Q 25 35 25 45 Q 25 52 32 52" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M 65 35 Q 75 35 75 45 Q 75 52 68 52" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>',
+  star: '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="sb" cx="40%" cy="35%"><stop offset="0%" stop-color="#e8e8e8"/><stop offset="100%" stop-color="#505050"/></radialGradient><linearGradient id="sg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#fff"/><stop offset="100%" stop-color="#c8c8c8"/></linearGradient></defs><circle cx="50" cy="50" r="42" fill="url(#sb)"/><polygon points="50,22 58,42 80,42 62,55 68,76 50,63 32,76 38,55 20,42 42,42" fill="url(#sg)" stroke="#fff" stroke-width="0.8"/></svg>',
+  heart: '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="sb" cx="40%" cy="35%"><stop offset="0%" stop-color="#e8e8e8"/><stop offset="100%" stop-color="#505050"/></radialGradient></defs><circle cx="50" cy="50" r="42" fill="url(#sb)"/><path d="M 50 72 C 30 55 22 45 22 38 C 22 30 28 25 35 25 C 40 25 45 28 50 33 C 55 28 60 25 65 25 C 72 25 78 30 78 38 C 78 45 70 55 50 72 Z" fill="#fff" stroke="#e0e0e0" stroke-width="0.8"/></svg>',
+  lightning: '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="sb" cx="40%" cy="35%"><stop offset="0%" stop-color="#e8e8e8"/><stop offset="100%" stop-color="#505050"/></radialGradient></defs><circle cx="50" cy="50" r="42" fill="url(#sb)"/><polygon points="55,22 35,52 48,52 42,78 68,45 52,45" fill="#fff" stroke="#e0e0e0" stroke-width="0.8"/></svg>',
+  crown: '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="sb" cx="40%" cy="35%"><stop offset="0%" stop-color="#e8e8e8"/><stop offset="100%" stop-color="#505050"/></radialGradient></defs><circle cx="50" cy="50" r="42" fill="url(#sb)"/><path d="M 25 62 L 25 40 L 38 50 L 50 30 L 62 50 L 75 40 L 75 62 Z" fill="#fff" stroke="#e0e0e0" stroke-width="0.8"/></svg>',
+  gamepad: '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="sb" cx="40%" cy="35%"><stop offset="0%" stop-color="#e8e8e8"/><stop offset="100%" stop-color="#505050"/></radialGradient></defs><circle cx="50" cy="50" r="42" fill="url(#sb)"/><rect x="25" y="42" width="50" height="22" rx="11" fill="#fff"/><rect x="32" y="49" width="10" height="3" fill="#888"/><rect x="35.5" y="45.5" width="3" height="10" fill="#888"/><circle cx="62" cy="49" r="2" fill="#888"/><circle cx="67" cy="52" r="2" fill="#888"/><circle cx="57" cy="52" r="2" fill="#888"/><circle cx="62" cy="55" r="2" fill="#888"/></svg>',
+  music: '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="sb" cx="40%" cy="35%"><stop offset="0%" stop-color="#e8e8e8"/><stop offset="100%" stop-color="#505050"/></radialGradient></defs><circle cx="50" cy="50" r="42" fill="url(#sb)"/><path d="M 40 65 L 40 35 L 65 30 L 65 60" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="36" cy="65" rx="7" ry="5" fill="#fff"/><ellipse cx="61" cy="60" rx="7" ry="5" fill="#fff"/></svg>',
+  fire: '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="sb" cx="40%" cy="35%"><stop offset="0%" stop-color="#e8e8e8"/><stop offset="100%" stop-color="#505050"/></radialGradient></defs><circle cx="50" cy="50" r="42" fill="url(#sb)"/><path d="M 50 25 C 50 25 35 45 35 58 C 35 68 42 75 50 75 C 58 75 65 68 65 58 C 65 45 50 25 50 25 Z" fill="#fff"/><path d="M 50 45 C 50 45 43 55 43 62 C 43 67 46 70 50 70 C 54 70 57 67 57 62 C 57 55 50 45 50 45 Z" fill="#999"/></svg>',
+  moon: '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="sb" cx="40%" cy="35%"><stop offset="0%" stop-color="#e8e8e8"/><stop offset="100%" stop-color="#505050"/></radialGradient></defs><circle cx="50" cy="50" r="42" fill="url(#sb)"/><path d="M 55 28 A 22 22 0 1 0 55 72 A 16 16 0 1 1 55 28 Z" fill="#fff"/><circle cx="62" cy="38" r="1.5" fill="#fff"/><circle cx="68" cy="50" r="1" fill="#fff"/><circle cx="65" cy="62" r="1.5" fill="#fff"/></svg>',
+  shield: '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="sb" cx="40%" cy="35%"><stop offset="0%" stop-color="#e8e8e8"/><stop offset="100%" stop-color="#505050"/></radialGradient></defs><circle cx="50" cy="50" r="42" fill="url(#sb)"/><path d="M 50 25 L 70 35 L 70 55 Q 70 68 50 78 Q 30 68 30 55 L 30 35 Z" fill="#fff"/><path d="M 50 40 L 55 50 L 65 50 L 57 57 L 60 67 L 50 61 L 40 67 L 43 57 L 35 50 L 45 50 Z" fill="#999"/></svg>'
+};
+
+var PALETTES = {
+  green:  { bg1: '#1a2a1a', bg2: '#050805' },
+  blue:   { bg1: '#1a2a3a', bg2: '#050810' },
+  purple: { bg1: '#2a1a3a', bg2: '#0a0510' },
+  red:    { bg1: '#3a1a1a', bg2: '#100505' },
+  gold:   { bg1: '#3a2a1a', bg2: '#100a05' }
+};
 
 if (isAchievementMode) {
   document.body.classList.add('achievement-mode');
@@ -475,43 +355,31 @@ if (isAchievementMode) {
   initCreator();
 }
 
-const ICONS = {
-  diamond: `<svg class="icon" viewBox="0 0 100 100"><defs><radialGradient id="sb" cx="40%" cy="35%"><stop offset="0%" stop-color="#e8e8e8"/><stop offset="100%" stop-color="#505050"/></radialGradient><linearGradient id="gg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fff"/><stop offset="100%" stop-color="#8aa8b8"/></linearGradient><linearGradient id="lg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#4ade80"/><stop offset="100%" stop-color="#14532d"/></linearGradient><filter id="sh"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity="0.5"/></filter></defs><circle cx="50" cy="50" r="42" fill="url(#sb)" filter="url(#sh)"/><g fill="url(#lg)" filter="url(#sh)"><path d="M 20 65 Q 15 55 18 45 Q 22 50 25 55 Q 20 58 20 65 Z"/><path d="M 22 70 Q 18 62 22 52 Q 26 58 28 63 Q 24 66 22 70 Z"/><path d="M 26 74 Q 24 66 28 58 Q 31 64 33 69 Q 29 71 26 74 Z"/><path d="M 32 77 Q 31 70 34 63 Q 37 69 38 74 Q 35 76 32 77 Z"/><path d="M 39 79 Q 39 73 41 67 Q 43 73 44 78 Q 41 79 39 79 Z"/></g><g fill="url(#lg)" filter="url(#sh)"><path d="M 80 65 Q 85 55 82 45 Q 78 50 75 55 Q 80 58 80 65 Z"/><path d="M 78 70 Q 82 62 78 52 Q 74 58 72 63 Q 76 66 78 70 Z"/><path d="M 74 74 Q 76 66 72 58 Q 69 64 67 69 Q 71 71 74 74 Z"/><path d="M 68 77 Q 69 70 66 63 Q 63 69 62 74 Q 65 76 68 77 Z"/><path d="M 61 79 Q 61 73 59 67 Q 57 73 56 78 Q 59 79 61 79 Z"/></g><g filter="url(#sh)"><polygon points="38,30 62,30 72,48 50,74 28,48" fill="url(#gg)" stroke="#fff" stroke-width="1"/><line x1="28" y1="48" x2="72" y2="48" stroke="#fff" stroke-width="0.8"/></g><g fill="#fff"><path class="sparkle" d="M 32 34 L 33.5 38.5 L 38 40 L 33.5 41.5 L 32 46 L 30.5 41.5 L 26 40 L 30.5 38.5 Z"/><path class="sparkle s2" d="M 68 56 L 69 59 L 72 60 L 69 61 L 68 64 L 67 61 L 64 60 L 67 59 Z"/><path class="sparkle s3" d="M 58 33 L 59 36 L 62 37 L 59 38 L 58 41 L 57 38 L 54 37 L 57 36 Z"/></g></svg>`,
-  trophy: `<svg class="icon" viewBox="0 0 100 100"><defs><radialGradient id="sb" cx="40%" cy="35%"><stop offset="0%" stop-color="#e8e8e8"/><stop offset="100%" stop-color="#505050"/></radialGradient><linearGradient id="tg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#ffd700"/><stop offset="100%" stop-color="#8b6914"/></linearGradient><linearGradient id="lg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#4ade80"/><stop offset="100%" stop-color="#14532d"/></linearGradient><filter id="sh"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity="0.5"/></filter></defs><circle cx="50" cy="50" r="42" fill="url(#sb)" filter="url(#sh)"/><g fill="url(#lg)" filter="url(#sh)"><path d="M 20 65 Q 15 55 18 45 Q 22 50 25 55 Q 20 58 20 65 Z"/><path d="M 22 70 Q 18 62 22 52 Q 26 58 28 63 Q 24 66 22 70 Z"/><path d="M 26 74 Q 24 66 28 58 Q 31 64 33 69 Q 29 71 26 74 Z"/><path d="M 32 77 Q 31 70 34 63 Q 37 69 38 74 Q 35 76 32 77 Z"/><path d="M 39 79 Q 39 73 41 67 Q 43 73 44 78 Q 41 79 39 79 Z"/></g><g fill="url(#lg)" filter="url(#sh)"><path d="M 80 65 Q 85 55 82 45 Q 78 50 75 55 Q 80 58 80 65 Z"/><path d="M 78 70 Q 82 62 78 52 Q 74 58 72 63 Q 76 66 78 70 Z"/><path d="M 74 74 Q 76 66 72 58 Q 69 64 67 69 Q 71 71 74 74 Z"/><path d="M 68 77 Q 69 70 66 63 Q 63 69 62 74 Q 65 76 68 77 Z"/><path d="M 61 79 Q 61 73 59 67 Q 57 73 56 78 Q 59 79 61 79 Z"/></g><g filter="url(#sh)"><path d="M 35 30 L 65 30 L 65 50 Q 65 60 50 62 Q 35 60 35 50 Z" fill="url(#tg)" stroke="#fff" stroke-width="0.8"/><rect x="46" y="62" width="8" height="6" fill="url(#tg)"/><path d="M 40 68 L 60 68 L 62 74 L 38 74 Z" fill="url(#tg)"/><text x="50" y="52" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">★</text></g></svg>`,
-  star: `<svg class="icon" viewBox="0 0 100 100"><defs><radialGradient id="sb" cx="40%" cy="35%"><stop offset="0%" stop-color="#e8e8e8"/><stop offset="100%" stop-color="#505050"/></radialGradient><linearGradient id="sg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#ffd700"/><stop offset="100%" stop-color="#cc8800"/></linearGradient><linearGradient id="lg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#4ade80"/><stop offset="100%" stop-color="#14532d"/></linearGradient><filter id="sh"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity="0.5"/></filter></defs><circle cx="50" cy="50" r="42" fill="url(#sb)" filter="url(#sh)"/><g fill="url(#lg)" filter="url(#sh)"><path d="M 20 65 Q 15 55 18 45 Q 22 50 25 55 Q 20 58 20 65 Z"/><path d="M 22 70 Q 18 62 22 52 Q 26 58 28 63 Q 24 66 22 70 Z"/><path d="M 26 74 Q 24 66 28 58 Q 31 64 33 69 Q 29 71 26 74 Z"/><path d="M 32 77 Q 31 70 34 63 Q 37 69 38 74 Q 35 76 32 77 Z"/><path d="M 39 79 Q 39 73 41 67 Q 43 73 44 78 Q 41 79 39 79 Z"/></g><g fill="url(#lg)" filter="url(#sh)"><path d="M 80 65 Q 85 55 82 45 Q 78 50 75 55 Q 80 58 80 65 Z"/><path d="M 78 70 Q 82 62 78 52 Q 74 58 72 63 Q 76 66 78 70 Z"/><path d="M 74 74 Q 76 66 72 58 Q 69 64 67 69 Q 71 71 74 74 Z"/><path d="M 68 77 Q 69 70 66 63 Q 63 69 62 74 Q 65 76 68 77 Z"/><path d="M 61 79 Q 61 73 59 67 Q 57 73 56 78 Q 59 79 61 79 Z"/></g><polygon points="50,22 58,42 80,42 62,55 68,76 50,63 32,76 38,55 20,42 42,42" fill="url(#sg)" stroke="#fff" stroke-width="0.8"/></svg>`,
-  heart: `<svg class="icon" viewBox="0 0 100 100"><defs><radialGradient id="sb" cx="40%" cy="35%"><stop offset="0%" stop-color="#e8e8e8"/><stop offset="100%" stop-color="#505050"/></radialGradient><linearGradient id="hg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#ff4d6d"/><stop offset="100%" stop-color="#8b1a2b"/></linearGradient><linearGradient id="lg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#4ade80"/><stop offset="100%" stop-color="#14532d"/></linearGradient><filter id="sh"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity="0.5"/></filter></defs><circle cx="50" cy="50" r="42" fill="url(#sb)" filter="url(#sh)"/><g fill="url(#lg)" filter="url(#sh)"><path d="M 20 65 Q 15 55 18 45 Q 22 50 25 55 Q 20 58 20 65 Z"/><path d="M 22 70 Q 18 62 22 52 Q 26 58 28 63 Q 24 66 22 70 Z"/><path d="M 26 74 Q 24 66 28 58 Q 31 64 33 69 Q 29 71 26 74 Z"/><path d="M 32 77 Q 31 70 34 63 Q 37 69 38 74 Q 35 76 32 77 Z"/><path d="M 39 79 Q 39 73 41 67 Q 43 73 44 78 Q 41 79 39 79 Z"/></g><g fill="url(#lg)" filter="url(#sh)"><path d="M 80 65 Q 85 55 82 45 Q 78 50 75 55 Q 80 58 80 65 Z"/><path d="M 78 70 Q 82 62 78 52 Q 74 58 72 63 Q 76 66 78 70 Z"/><path d="M 74 74 Q 76 66 72 58 Q 69 64 67 69 Q 71 71 74 74 Z"/><path d="M 68 77 Q 69 70 66 63 Q 63 69 62 74 Q 65 76 68 77 Z"/><path d="M 61 79 Q 61 73 59 67 Q 57 73 56 78 Q 59 79 61 79 Z"/></g><path d="M 50 72 C 30 55 22 45 22 38 C 22 30 28 25 35 25 C 40 25 45 28 50 33 C 55 28 60 25 65 25 C 72 25 78 30 78 38 C 78 45 70 55 50 72 Z" fill="url(#hg)" stroke="#fff" stroke-width="0.8"/></svg>`,
-  lightning: `<svg class="icon" viewBox="0 0 100 100"><defs><radialGradient id="sb" cx="40%" cy="35%"><stop offset="0%" stop-color="#e8e8e8"/><stop offset="100%" stop-color="#505050"/></radialGradient><linearGradient id="lg2" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#ffd43b"/><stop offset="100%" stop-color="#e67700"/></linearGradient><linearGradient id="lg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#4ade80"/><stop offset="100%" stop-color="#14532d"/></linearGradient><filter id="sh"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity="0.5"/></filter></defs><circle cx="50" cy="50" r="42" fill="url(#sb)" filter="url(#sh)"/><g fill="url(#lg)" filter="url(#sh)"><path d="M 20 65 Q 15 55 18 45 Q 22 50 25 55 Q 20 58 20 65 Z"/><path d="M 22 70 Q 18 62 22 52 Q 26 58 28 63 Q 24 66 22 70 Z"/><path d="M 26 74 Q 24 66 28 58 Q 31 64 33 69 Q 29 71 26 74 Z"/><path d="M 32 77 Q 31 70 34 63 Q 37 69 38 74 Q 35 76 32 77 Z"/><path d="M 39 79 Q 39 73 41 67 Q 43 73 44 78 Q 41 79 39 79 Z"/></g><g fill="url(#lg)" filter="url(#sh)"><path d="M 80 65 Q 85 55 82 45 Q 78 50 75 55 Q 80 58 80 65 Z"/><path d="M 78 70 Q 82 62 78 52 Q 74 58 72 63 Q 76 66 78 70 Z"/><path d="M 74 74 Q 76 66 72 58 Q 69 64 67 69 Q 71 71 74 74 Z"/><path d="M 68 77 Q 69 70 66 63 Q 63 69 62 74 Q 65 76 68 77 Z"/><path d="M 61 79 Q 61 73 59 67 Q 57 73 56 78 Q 59 79 61 79 Z"/></g><polygon points="55,22 35,52 48,52 42,78 68,45 52,45" fill="url(#lg2)" stroke="#fff" stroke-width="0.8"/></svg>`,
-  crown: `<svg class="icon" viewBox="0 0 100 100"><defs><radialGradient id="sb" cx="40%" cy="35%"><stop offset="0%" stop-color="#e8e8e8"/><stop offset="100%" stop-color="#505050"/></radialGradient><linearGradient id="cg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#ffd700"/><stop offset="100%" stop-color="#8b6914"/></linearGradient><linearGradient id="lg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#4ade80"/><stop offset="100%" stop-color="#14532d"/></linearGradient><filter id="sh"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity="0.5"/></filter></defs><circle cx="50" cy="50" r="42" fill="url(#sb)" filter="url(#sh)"/><g fill="url(#lg)" filter="url(#sh)"><path d="M 20 65 Q 15 55 18 45 Q 22 50 25 55 Q 20 58 20 65 Z"/><path d="M 22 70 Q 18 62 22 52 Q 26 58 28 63 Q 24 66 22 70 Z"/><path d="M 26 74 Q 24 66 28 58 Q 31 64 33 69 Q 29 71 26 74 Z"/><path d="M 32 77 Q 31 70 34 63 Q 37 69 38 74 Q 35 76 32 77 Z"/><path d="M 39 79 Q 39 73 41 67 Q 43 73 44 78 Q 41 79 39 79 Z"/></g><g fill="url(#lg)" filter="url(#sh)"><path d="M 80 65 Q 85 55 82 45 Q 78 50 75 55 Q 80 58 80 65 Z"/><path d="M 78 70 Q 82 62 78 52 Q 74 58 72 63 Q 76 66 78 70 Z"/><path d="M 74 74 Q 76 66 72 58 Q 69 64 67 69 Q 71 71 74 74 Z"/><path d="M 68 77 Q 69 70 66 63 Q 63 69 62 74 Q 65 76 68 77 Z"/><path d="M 61 79 Q 61 73 59 67 Q 57 73 56 78 Q 59 79 61 79 Z"/></g><path d="M 25 62 L 25 40 L 38 50 L 50 30 L 62 50 L 75 40 L 75 62 Z" fill="url(#cg)" stroke="#fff" stroke-width="0.8"/><circle cx="38" cy="48" r="2.5" fill="#ff4d6d"/><circle cx="50" cy="38" r="2.5" fill="#4dabf7"/><circle cx="62" cy="48" r="2.5" fill="#ffd43b"/></svg>`,
-  gamepad: `<svg class="icon" viewBox="0 0 100 100"><defs><radialGradient id="sb" cx="40%" cy="35%"><stop offset="0%" stop-color="#e8e8e8"/><stop offset="100%" stop-color="#505050"/></radialGradient><linearGradient id="pg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#3a3a3a"/><stop offset="100%" stop-color="#1a1a1a"/></linearGradient><linearGradient id="lg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#4ade80"/><stop offset="100%" stop-color="#14532d"/></linearGradient><filter id="sh"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity="0.5"/></filter></defs><circle cx="50" cy="50" r="42" fill="url(#sb)" filter="url(#sh)"/><g fill="url(#lg)" filter="url(#sh)"><path d="M 20 65 Q 15 55 18 45 Q 22 50 25 55 Q 20 58 20 65 Z"/><path d="M 22 70 Q 18 62 22 52 Q 26 58 28 63 Q 24 66 22 70 Z"/><path d="M 26 74 Q 24 66 28 58 Q 31 64 33 69 Q 29 71 26 74 Z"/><path d="M 32 77 Q 31 70 34 63 Q 37 69 38 74 Q 35 76 32 77 Z"/><path d="M 39 79 Q 39 73 41 67 Q 43 73 44 78 Q 41 79 39 79 Z"/></g><g fill="url(#lg)" filter="url(#sh)"><path d="M 80 65 Q 85 55 82 45 Q 78 50 75 55 Q 80 58 80 65 Z"/><path d="M 78 70 Q 82 62 78 52 Q 74 58 72 63 Q 76 66 78 70 Z"/><path d="M 74 74 Q 76 66 72 58 Q 69 64 67 69 Q 71 71 74 74 Z"/><path d="M 68 77 Q 69 70 66 63 Q 63 69 62 74 Q 65 76 68 77 Z"/><path d="M 61 79 Q 61 73 59 67 Q 57 73 56 78 Q 59 79 61 79 Z"/></g><rect x="25" y="42" width="50" height="22" rx="11" fill="url(#pg)" stroke="#fff" stroke-width="0.8"/><rect x="32" y="49" width="10" height="3" fill="#107C10"/><rect x="35.5" y="45.5" width="3" height="10" fill="#107C10"/><circle cx="62" cy="49" r="2" fill="#ff4d6d"/><circle cx="67" cy="52" r="2" fill="#4dabf7"/><circle cx="57" cy="52" r="2" fill="#ffd43b"/><circle cx="62" cy="55" r="2" fill="#107C10"/></svg>`,
-  music: `<svg class="icon" viewBox="0 0 100 100"><defs><radialGradient id="sb" cx="40%" cy="35%"><stop offset="0%" stop-color="#e8e8e8"/><stop offset="100%" stop-color="#505050"/></radialGradient><linearGradient id="mg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#a78bfa"/><stop offset="100%" stop-color="#4c1d95"/></linearGradient><linearGradient id="lg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#4ade80"/><stop offset="100%" stop-color="#14532d"/></linearGradient><filter id="sh"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity="0.5"/></filter></defs><circle cx="50" cy="50" r="42" fill="url(#sb)" filter="url(#sh)"/><g fill="url(#lg)" filter="url(#sh)"><path d="M 20 65 Q 15 55 18 45 Q 22 50 25 55 Q 20 58 20 65 Z"/><path d="M 22 70 Q 18 62 22 52 Q 26 58 28 63 Q 24 66 22 70 Z"/><path d="M 26 74 Q 24 66 28 58 Q 31 64 33 69 Q 29 71 26 74 Z"/><path d="M 32 77 Q 31 70 34 63 Q 37 69 38 74 Q 35 76 32 77 Z"/><path d="M 39 79 Q 39 73 41 67 Q 43 73 44 78 Q 41 79 39 79 Z"/></g><g fill="url(#lg)" filter="url(#sh)"><path d="M 80 65 Q 85 55 82 45 Q 78 50 75 55 Q 80 58 80 65 Z"/><path d="M 78 70 Q 82 62 78 52 Q 74 58 72 63 Q 76 66 78 70 Z"/><path d="M 74 74 Q 76 66 72 58 Q 69 64 67 69 Q 71 71 74 74 Z"/><path d="M 68 77 Q 69 70 66 63 Q 63 69 62 74 Q 65 76 68 77 Z"/><path d="M 61 79 Q 61 73 59 67 Q 57 73 56 78 Q 59 79 61 79 Z"/></g><path d="M 40 65 L 40 35 L 65 30 L 65 60" fill="none" stroke="url(#mg)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="36" cy="65" rx="7" ry="5" fill="url(#mg)"/><ellipse cx="61" cy="60" rx="7" ry="5" fill="url(#mg)"/></svg>`,
-  fire: `<svg class="icon" viewBox="0 0 100 100"><defs><radialGradient id="sb" cx="40%" cy="35%"><stop offset="0%" stop-color="#e8e8e8"/><stop offset="100%" stop-color="#505050"/></radialGradient><linearGradient id="fg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#ffd43b"/><stop offset="50%" stop-color="#ff6b00"/><stop offset="100%" stop-color="#c92a2a"/></linearGradient><linearGradient id="lg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#4ade80"/><stop offset="100%" stop-color="#14532d"/></linearGradient><filter id="sh"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity="0.5"/></filter></defs><circle cx="50" cy="50" r="42" fill="url(#sb)" filter="url(#sh)"/><g fill="url(#lg)" filter="url(#sh)"><path d="M 20 65 Q 15 55 18 45 Q 22 50 25 55 Q 20 58 20 65 Z"/><path d="M 22 70 Q 18 62 22 52 Q 26 58 28 63 Q 24 66 22 70 Z"/><path d="M 26 74 Q 24 66 28 58 Q 31 64 33 69 Q 29 71 26 74 Z"/><path d="M 32 77 Q 31 70 34 63 Q 37 69 38 74 Q 35 76 32 77 Z"/><path d="M 39 79 Q 39 73 41 67 Q 43 73 44 78 Q 41 79 39 79 Z"/></g><g fill="url(#lg)" filter="url(#sh)"><path d="M 80 65 Q 85 55 82 45 Q 78 50 75 55 Q 80 58 80 65 Z"/><path d="M 78 70 Q 82 62 78 52 Q 74 58 72 63 Q 76 66 78 70 Z"/><path d="M 74 74 Q 76 66 72 58 Q 69 64 67 69 Q 71 71 74 74 Z"/><path d="M 68 77 Q 69 70 66 63 Q 63 69 62 74 Q 65 76 68 77 Z"/><path d="M 61 79 Q 61 73 59 67 Q 57 73 56 78 Q 59 79 61 79 Z"/></g><path d="M 50 25 C 50 25 35 45 35 58 C 35 68 42 75 50 75 C 58 75 65 68 65 58 C 65 45 50 25 50 25 Z" fill="url(#fg)" stroke="#fff" stroke-width="0.8"/><path d="M 50 45 C 50 45 43 55 43 62 C 43 67 46 70 50 70 C 54 70 57 67 57 62 C 57 55 50 45 50 45 Z" fill="#ffd43b" opacity="0.8"/></svg>`,
-  moon: `<svg class="icon" viewBox="0 0 100 100"><defs><radialGradient id="sb" cx="40%" cy="35%"><stop offset="0%" stop-color="#e8e8e8"/><stop offset="100%" stop-color="#505050"/></radialGradient><linearGradient id="mog" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#e0e7ff"/><stop offset="100%" stop-color="#6366f1"/></linearGradient><linearGradient id="lg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#4ade80"/><stop offset="100%" stop-color="#14532d"/></linearGradient><filter id="sh"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity="0.5"/></filter></defs><circle cx="50" cy="50" r="42" fill="url(#sb)" filter="url(#sh)"/><g fill="url(#lg)" filter="url(#sh)"><path d="M 20 65 Q 15 55 18 45 Q 22 50 25 55 Q 20 58 20 65 Z"/><path d="M 22 70 Q 18 62 22 52 Q 26 58 28 63 Q 24 66 22 70 Z"/><path d="M 26 74 Q 24 66 28 58 Q 31 64 33 69 Q 29 71 26 74 Z"/><path d="M 32 77 Q 31 70 34 63 Q 37 69 38 74 Q 35 76 32 77 Z"/><path d="M 39 79 Q 39 73 41 67 Q 43 73 44 78 Q 41 79 39 79 Z"/></g><g fill="url(#lg)" filter="url(#sh)"><path d="M 80 65 Q 85 55 82 45 Q 78 50 75 55 Q 80 58 80 65 Z"/><path d="M 78 70 Q 82 62 78 52 Q 74 58 72 63 Q 76 66 78 70 Z"/><path d="M 74 74 Q 76 66 72 58 Q 69 64 67 69 Q 71 71 74 74 Z"/><path d="M 68 77 Q 69 70 66 63 Q 63 69 62 74 Q 65 76 68 77 Z"/><path d="M 61 79 Q 61 73 59 67 Q 57 73 56 78 Q 59 79 61 79 Z"/></g><path d="M 55 28 A 22 22 0 1 0 55 72 A 16 16 0 1 1 55 28 Z" fill="url(#mog)" stroke="#fff" stroke-width="0.8"/><circle cx="62" cy="38" r="1.5" fill="#fff"/><circle cx="68" cy="50" r="1" fill="#fff"/><circle cx="65" cy="62" r="1.5" fill="#fff"/></svg>`,
-  shield: `<svg class="icon" viewBox="0 0 100 100"><defs><radialGradient id="sb" cx="40%" cy="35%"><stop offset="0%" stop-color="#e8e8e8"/><stop offset="100%" stop-color="#505050"/></radialGradient><linearGradient id="shg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#4dabf7"/><stop offset="100%" stop-color="#1864ab"/></linearGradient><linearGradient id="lg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#4ade80"/><stop offset="100%" stop-color="#14532d"/></linearGradient><filter id="sh"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity="0.5"/></filter></defs><circle cx="50" cy="50" r="42" fill="url(#sb)" filter="url(#sh)"/><g fill="url(#lg)" filter="url(#sh)"><path d="M 20 65 Q 15 55 18 45 Q 22 50 25 55 Q 20 58 20 65 Z"/><path d="M 22 70 Q 18 62 22 52 Q 26 58 28 63 Q 24 66 22 70 Z"/><path d="M 26 74 Q 24 66 28 58 Q 31 64 33 69 Q 29 71 26 74 Z"/><path d="M 32 77 Q 31 70 34 63 Q 37 69 38 74 Q 35 76 32 77 Z"/><path d="M 39 79 Q 39 73 41 67 Q 43 73 44 78 Q 41 79 39 79 Z"/></g><g fill="url(#lg)" filter="url(#sh)"><path d="M 80 65 Q 85 55 82 45 Q 78 50 75 55 Q 80 58 80 65 Z"/><path d="M 78 70 Q 82 62 78 52 Q 74 58 72 63 Q 76 66 78 70 Z"/><path d="M 74 74 Q 76 66 72 58 Q 69 64 67 69 Q 71 71 74 74 Z"/><path d="M 68 77 Q 69 70 66 63 Q 63 69 62 74 Q 65 76 68 77 Z"/><path d="M 61 79 Q 61 73 59 67 Q 57 73 56 78 Q 59 79 61 79 Z"/></g><path d="M 50 25 L 70 35 L 70 55 Q 70 68 50 78 Q 30 68 30 55 L 30 35 Z" fill="url(#shg)" stroke="#fff" stroke-width="0.8"/><path d="M 50 40 L 55 50 L 65 50 L 57 57 L 60 67 L 50 61 L 40 67 L 43 57 L 35 50 L 45 50 Z" fill="#fff" opacity="0.9"/></svg>`
-};
+function decode(v, fallback) { return v ? decodeURIComponent(v) : fallback; }
 
+/* ================= РЕЖИМ АЧИВКИ ================= */
 function initAchievement() {
-  const decode = (v, fallback) => v ? decodeURIComponent(v) : fallback;
-  const style = decode(params.get('style'), 'xbox').toLowerCase();
-  const color = decode(params.get('color'), 'green').toLowerCase();
-  const iconType = decode(params.get('icon'), 'diamond').toLowerCase();
-  const iconUrl = params.get('iconUrl') || '';
+  var style = decode(params.get('style'), 'xbox').toLowerCase();
+  var color = decode(params.get('color'), 'green').toLowerCase();
+  var iconType = decode(params.get('icon'), 'diamond').toLowerCase();
+  var iconUrl = params.get('iconUrl') || '';
 
   document.body.className = 'achievement-mode ' + style + ' color-' + color;
   document.getElementById('title').textContent = decode(params.get('title'), '');
   document.getElementById('subtitle').textContent = decode(params.get('subtitle'), '');
 
-  const iconSlot = document.getElementById('icon-slot');
+  var iconSlot = document.getElementById('icon-slot');
   if (iconUrl) {
-    iconSlot.innerHTML = `<img class="icon-img" src="${iconUrl}" alt="icon" crossorigin="anonymous">`;
+    iconSlot.innerHTML = '<img class="icon-img" src="' + iconUrl + '" alt="icon" crossorigin="anonymous">';
   } else {
     iconSlot.innerHTML = ICONS[iconType] || ICONS.diamond;
   }
 
   document.getElementById('createBtn').href = window.location.pathname;
 
-  const rays = document.getElementById('rays');
-  for (let i = 0; i < 24; i++) {
-    const ray = document.createElement('div');
+  var rays = document.getElementById('rays');
+  for (var i = 0; i < 24; i++) {
+    var ray = document.createElement('div');
     ray.className = 'ray';
     ray.style.left = ((100 / 24) * i + (Math.random() * 2 - 1)) + '%';
     ray.style.opacity = 0.3 + Math.random() * 0.7;
@@ -519,101 +387,82 @@ function initAchievement() {
     rays.appendChild(ray);
   }
 
-  function playXboxSound() {
-    try {
-      const ctx = new (window.AudioContext || window.webkitAudioContext)();
-      const now = ctx.currentTime;
-      const o1 = ctx.createOscillator(), g1 = ctx.createGain();
-      o1.type = 'sine'; o1.frequency.setValueAtTime(80, now); o1.frequency.exponentialRampToValueAtTime(60, now + 0.5);
-      g1.gain.setValueAtTime(0.0001, now); g1.gain.exponentialRampToValueAtTime(0.4, now + 0.05); g1.gain.exponentialRampToValueAtTime(0.0001, now + 0.8);
-      o1.connect(g1).connect(ctx.destination); o1.start(now); o1.stop(now + 0.8);
-      const o2 = ctx.createOscillator(), g2 = ctx.createGain();
-      o2.type = 'sine'; o2.frequency.setValueAtTime(1200, now + 0.1); o2.frequency.exponentialRampToValueAtTime(1800, now + 0.3);
-      g2.gain.setValueAtTime(0.0001, now + 0.1); g2.gain.exponentialRampToValueAtTime(0.3, now + 0.15); g2.gain.exponentialRampToValueAtTime(0.0001, now + 1.2);
-      o2.connect(g2).connect(ctx.destination); o2.start(now + 0.1); o2.stop(now + 1.2);
-      const o3 = ctx.createOscillator(), g3 = ctx.createGain();
-      o3.type = 'triangle'; o3.frequency.setValueAtTime(1800, now + 0.2);
-      g3.gain.setValueAtTime(0.0001, now + 0.2); g3.gain.exponentialRampToValueAtTime(0.2, now + 0.25); g3.gain.exponentialRampToValueAtTime(0.0001, now + 1.5);
-      o3.connect(g3).connect(ctx.destination); o3.start(now + 0.2); o3.stop(now + 1.5);
-      const o4 = ctx.createOscillator(), g4 = ctx.createGain();
-      o4.type = 'sine'; o4.frequency.setValueAtTime(2400, now + 0.3); o4.frequency.exponentialRampToValueAtTime(3200, now + 0.5);
-      g4.gain.setValueAtTime(0.0001, now + 0.3); g4.gain.exponentialRampToValueAtTime(0.15, now + 0.35); g4.gain.exponentialRampToValueAtTime(0.0001, now + 2);
-      o4.connect(g4).connect(ctx.destination); o4.start(now + 0.3); o4.stop(now + 2);
-      [660, 880, 1100].forEach((freq, i) => { const o = ctx.createOscillator(); const g = ctx.createGain(); o.type = 'sine'; o.frequency.value = freq; g.gain.setValueAtTime(0.0001, now + 0.4 + i * 0.05); g.gain.exponentialRampToValueAtTime(0.12, now + 0.5 + i * 0.05); g.gain.exponentialRampToValueAtTime(0.0001, now + 2.5); o.connect(g).connect(ctx.destination); o.start(now + 0.4 + i * 0.05); o.stop(now + 2.5); });
-    } catch (e) {}
-  }
-  function playSteamSound() {
-    try {
-      const ctx = new (window.AudioContext || window.webkitAudioContext)();
-      const now = ctx.currentTime;
-      const o1 = ctx.createOscillator(), g1 = ctx.createGain();
-      o1.type = 'sawtooth'; o1.frequency.setValueAtTime(60, now);
-      g1.gain.setValueAtTime(0.0001, now); g1.gain.exponentialRampToValueAtTime(0.15, now + 0.05); g1.gain.exponentialRampToValueAtTime(0.0001, now + 0.6);
-      o1.connect(g1).connect(ctx.destination); o1.start(now); o1.stop(now + 0.6);
-      const o2 = ctx.createOscillator(), g2 = ctx.createGain();
-      o2.type = 'square'; o2.frequency.setValueAtTime(800, now + 0.1);
-      g2.gain.setValueAtTime(0.0001, now + 0.1); g2.gain.exponentialRampToValueAtTime(0.2, now + 0.11); g2.gain.exponentialRampToValueAtTime(0.0001, now + 0.2);
-      o2.connect(g2).connect(ctx.destination); o2.start(now + 0.1); o2.stop(now + 0.2);
-      const o3 = ctx.createOscillator(), g3 = ctx.createGain();
-      o3.type = 'square'; o3.frequency.setValueAtTime(1200, now + 0.2);
-      g3.gain.setValueAtTime(0.0001, now + 0.2); g3.gain.exponentialRampToValueAtTime(0.2, now + 0.21); g3.gain.exponentialRampToValueAtTime(0.0001, now + 0.3);
-      o3.connect(g3).connect(ctx.destination); o3.start(now + 0.2); o3.stop(now + 0.3);
-      const o4 = ctx.createOscillator(), g4 = ctx.createGain();
-      o4.type = 'sine'; o4.frequency.setValueAtTime(1600, now + 0.3); o4.frequency.exponentialRampToValueAtTime(2000, now + 0.5);
-      g4.gain.setValueAtTime(0.0001, now + 0.3); g4.gain.exponentialRampToValueAtTime(0.25, now + 0.35); g4.gain.exponentialRampToValueAtTime(0.0001, now + 1.5);
-      o4.connect(g4).connect(ctx.destination); o4.start(now + 0.3); o4.stop(now + 1.5);
-      [400, 600, 900].forEach((freq, i) => { const o = ctx.createOscillator(); const g = ctx.createGain(); o.type = 'triangle'; o.frequency.value = freq; g.gain.setValueAtTime(0.0001, now + 0.4 + i * 0.03); g.gain.exponentialRampToValueAtTime(0.1, now + 0.45 + i * 0.03); g.gain.exponentialRampToValueAtTime(0.0001, now + 1.8); o.connect(g).connect(ctx.destination); o.start(now + 0.4 + i * 0.03); o.stop(now + 1.8); });
-    } catch (e) {}
-  }
-  function playPlayStationSound() {
-    try {
-      const ctx = new (window.AudioContext || window.webkitAudioContext)();
-      const now = ctx.currentTime;
-      [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
-        const o = ctx.createOscillator(), g = ctx.createGain();
-        o.type = 'sine'; o.frequency.value = freq;
-        g.gain.setValueAtTime(0.0001, now + 0.1 + i * 0.12);
-        g.gain.exponentialRampToValueAtTime(0.2, now + 0.15 + i * 0.12);
-        g.gain.exponentialRampToValueAtTime(0.0001, now + 1.5 + i * 0.12);
-        o.connect(g).connect(ctx.destination);
-        o.start(now + 0.1 + i * 0.12); o.stop(now + 1.5 + i * 0.12);
-      });
-      const o5 = ctx.createOscillator(), g5 = ctx.createGain();
-      o5.type = 'sine'; o5.frequency.setValueAtTime(2093, now + 0.6);
-      g5.gain.setValueAtTime(0.0001, now + 0.6); g5.gain.exponentialRampToValueAtTime(0.15, now + 0.65); g5.gain.exponentialRampToValueAtTime(0.0001, now + 2);
-      o5.connect(g5).connect(ctx.destination); o5.start(now + 0.6); o5.stop(now + 2);
-      const o6 = ctx.createOscillator(), g6 = ctx.createGain();
-      o6.type = 'sine'; o6.frequency.setValueAtTime(130.81, now);
-      g6.gain.setValueAtTime(0.0001, now); g6.gain.exponentialRampToValueAtTime(0.2, now + 0.1); g6.gain.exponentialRampToValueAtTime(0.0001, now + 1);
-      o6.connect(g6).connect(ctx.destination); o6.start(now); o6.stop(now + 1);
-    } catch (e) {}
-  }
-  const soundMap = { xbox: playXboxSound, steam: playSteamSound, playstation: playPlayStationSound };
-  setTimeout((soundMap[style] || playXboxSound), 400);
-
-  setTimeout(() => { document.getElementById('wrapper').classList.add('hide ' + style); }, 15000);
+  setTimeout(function() { playSound(style); }, 400);
+  setTimeout(function() { document.getElementById('wrapper').classList.add('hide ' + style); }, 15000);
 }
 
-function initCreator() {
-  let currentStyle = 'xbox';
-  let currentColor = 'green';
-  let currentIcon = 'diamond';
-  let iconType = 'preset';
-  let customIconUrl = '';
-  let customIconBase64 = '';
-  const titleInput = document.getElementById('titleInput');
-  const subtitleInput = document.getElementById('subtitleInput');
+function playSound(style) {
+  try {
+    var ctx = new (window.AudioContext || window.webkitAudioContext)();
+    var now = ctx.currentTime;
+    function tone(type, freq, t0, dur, vol, freq2) {
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = type; o.frequency.setValueAtTime(freq, now + t0);
+      if (freq2) o.frequency.exponentialRampToValueAtTime(freq2, now + t0 + dur * 0.4);
+      g.gain.setValueAtTime(0.0001, now + t0);
+      g.gain.exponentialRampToValueAtTime(vol, now + t0 + 0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + t0 + dur);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(now + t0); o.stop(now + t0 + dur + 0.1);
+    }
+    if (style === 'steam') {
+      tone('sawtooth', 60, 0, 0.6, 0.15);
+      tone('square', 800, 0.1, 0.1, 0.2);
+      tone('square', 1200, 0.2, 0.1, 0.2);
+      tone('sine', 1600, 0.3, 1.2, 0.25, 2000);
+      tone('triangle', 400, 0.4, 1.4, 0.1);
+      tone('triangle', 600, 0.43, 1.4, 0.1);
+      tone('triangle', 900, 0.46, 1.4, 0.1);
+    } else if (style === 'playstation') {
+      tone('sine', 130.81, 0, 1, 0.2);
+      tone('sine', 523.25, 0.1, 1.5, 0.2);
+      tone('sine', 659.25, 0.22, 1.5, 0.2);
+      tone('sine', 783.99, 0.34, 1.5, 0.2);
+      tone('sine', 1046.5, 0.46, 1.5, 0.2);
+      tone('sine', 2093, 0.6, 1.4, 0.15);
+    } else {
+      tone('sine', 80, 0, 0.8, 0.4, 60);
+      tone('sine', 1200, 0.1, 1.1, 0.3, 1800);
+      tone('triangle', 1800, 0.2, 1.3, 0.2);
+      tone('sine', 2400, 0.3, 1.7, 0.15, 3200);
+      tone('sine', 660, 0.4, 2.1, 0.12);
+      tone('sine', 880, 0.45, 2.05, 0.12);
+      tone('sine', 1100, 0.5, 2, 0.12);
+    }
+  } catch (e) {}
+}
 
-  document.querySelectorAll('.style-option').forEach(el => {
-    el.onclick = () => { currentStyle = el.dataset.style; document.querySelectorAll('.style-option').forEach(e => e.classList.remove('active')); el.classList.add('active'); updatePreview(); };
+/* ================= КОНСТРУКТОР ================= */
+function initCreator() {
+  var currentStyle = 'xbox';
+  var currentColor = 'green';
+  var currentIcon = 'diamond';
+  var iconType = 'preset';
+  var customIconUrl = '';
+  var customIconBase64 = '';
+  var titleInput = document.getElementById('titleInput');
+  var subtitleInput = document.getElementById('subtitleInput');
+
+  document.querySelectorAll('.style-option').forEach(function(el) {
+    el.onclick = function() {
+      currentStyle = el.dataset.style;
+      document.querySelectorAll('.style-option').forEach(function(e) { e.classList.remove('active'); });
+      el.classList.add('active');
+      updatePreview();
+    };
   });
-  document.querySelectorAll('.color-option').forEach(el => {
-    el.onclick = () => { currentColor = el.dataset.color; document.querySelectorAll('.color-option').forEach(e => e.classList.remove('active')); el.classList.add('active'); updatePreview(); };
+  document.querySelectorAll('.color-option').forEach(function(el) {
+    el.onclick = function() {
+      currentColor = el.dataset.color;
+      document.querySelectorAll('.color-option').forEach(function(e) { e.classList.remove('active'); });
+      el.classList.add('active');
+      updatePreview();
+    };
   });
-  document.querySelectorAll('.switch-btn').forEach(el => {
-    el.onclick = () => {
+  document.querySelectorAll('.switch-btn').forEach(function(el) {
+    el.onclick = function() {
       iconType = el.dataset.type;
-      document.querySelectorAll('.switch-btn').forEach(e => e.classList.remove('active'));
+      document.querySelectorAll('.switch-btn').forEach(function(e) { e.classList.remove('active'); });
       el.classList.add('active');
       document.getElementById('presetIconsArea').style.display = iconType === 'preset' ? 'block' : 'none';
       document.getElementById('customImageArea').classList.toggle('visible', iconType === 'custom');
@@ -621,25 +470,30 @@ function initCreator() {
     };
   });
 
-  const grid = document.getElementById('iconsGrid');
-  Object.keys(ICONS).forEach(key => {
-    const el = document.createElement('div');
+  var grid = document.getElementById('iconsGrid');
+  Object.keys(ICONS).forEach(function(key) {
+    var el = document.createElement('div');
     el.className = 'icon-option' + (key === currentIcon ? ' active' : '');
     el.innerHTML = ICONS[key];
-    el.onclick = () => { currentIcon = key; document.querySelectorAll('.icon-option').forEach(e => e.classList.remove('active')); el.classList.add('active'); updatePreview(); };
+    el.onclick = function() {
+      currentIcon = key;
+      document.querySelectorAll('.icon-option').forEach(function(e) { e.classList.remove('active'); });
+      el.classList.add('active');
+      updatePreview();
+    };
     grid.appendChild(el);
   });
 
-  const uploadZone = document.getElementById('uploadZone');
-  const fileInput = document.getElementById('fileInput');
-  const imagePreview = document.getElementById('imagePreview');
-  const imageUrlInput = document.getElementById('imageUrlInput');
-  uploadZone.onclick = () => fileInput.click();
-  fileInput.onchange = (e) => {
-    const file = e.target.files[0];
+  var uploadZone = document.getElementById('uploadZone');
+  var fileInput = document.getElementById('fileInput');
+  var imagePreview = document.getElementById('imagePreview');
+  var imageUrlInput = document.getElementById('imageUrlInput');
+  uploadZone.onclick = function() { fileInput.click(); };
+  fileInput.onchange = function(e) {
+    var file = e.target.files[0];
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = (ev) => {
+    var reader = new FileReader();
+    reader.onload = function(ev) {
       customIconBase64 = ev.target.result;
       customIconUrl = '';
       imageUrlInput.value = '';
@@ -649,7 +503,7 @@ function initCreator() {
     };
     reader.readAsDataURL(file);
   };
-  imageUrlInput.addEventListener('input', () => {
+  imageUrlInput.addEventListener('input', function() {
     customIconUrl = imageUrlInput.value.trim();
     customIconBase64 = '';
     if (customIconUrl) { imagePreview.src = customIconUrl; imagePreview.classList.add('visible'); }
@@ -658,14 +512,12 @@ function initCreator() {
   });
 
   function updatePreview() {
-    const previewBox = document.getElementById('previewBox');
-    const preview = document.getElementById('preview');
-    previewBox.className = 'preview-box preview-' + currentStyle + ' preview-' + currentColor;
-    preview.className = 'mini-achievement mini-' + currentStyle;
-    const iconSlot = document.getElementById('previewIcon');
+    document.getElementById('previewBox').className = 'preview-box preview-' + currentStyle + ' preview-' + currentColor;
+    document.getElementById('preview').className = 'mini-achievement mini-' + currentStyle;
+    var iconSlot = document.getElementById('previewIcon');
     if (iconType === 'custom') {
-      const src = customIconBase64 || customIconUrl;
-      iconSlot.innerHTML = src ? `<img src="${src}" alt="icon">` : '';
+      var src = customIconBase64 || customIconUrl;
+      iconSlot.innerHTML = src ? '<img src="' + src + '" alt="icon">' : '';
     } else {
       iconSlot.innerHTML = ICONS[currentIcon] || '';
     }
@@ -676,13 +528,13 @@ function initCreator() {
   subtitleInput.addEventListener('input', updatePreview);
 
   function buildLink() {
-    const base = window.location.origin + window.location.pathname;
-    const p = new URLSearchParams();
+    var base = window.location.origin + window.location.pathname;
+    var p = new URLSearchParams();
     p.set('style', currentStyle);
     p.set('color', currentColor);
     if (iconType === 'custom') {
       p.set('icon', 'custom');
-      const src = customIconBase64 || customIconUrl;
+      var src = customIconBase64 || customIconUrl;
       if (src) p.set('iconUrl', src);
     } else {
       p.set('icon', currentIcon);
@@ -692,99 +544,372 @@ function initCreator() {
     return base + '?' + p.toString();
   }
 
-  document.getElementById('copyBtn').onclick = async () => {
-    const link = buildLink();
-    try { await navigator.clipboard.writeText(link); showToast('✅ Ссылка скопирована!'); }
-    catch (e) { const ta = document.createElement('textarea'); ta.value = link; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); showToast('✅ Ссылка скопирована!'); }
-    const box = document.getElementById('linkBox'); box.textContent = link; box.classList.add('visible');
-  };
-
-  document.getElementById('saveBtn').onclick = () => {
-    const title = titleInput.value.trim(); const subtitle = subtitleInput.value.trim();
-    if (!title && !subtitle) { showToast('⚠️ Заполни хотя бы одно поле'); return; }
-    const collection = JSON.parse(localStorage.getItem('achievements') || '[]');
-    collection.unshift({ id: Date.now(), style: currentStyle, color: currentColor, iconType, icon: currentIcon, iconUrl: customIconBase64 || customIconUrl, title: title || 'Без заголовка', subtitle, createdAt: new Date().toISOString() });
-    localStorage.setItem('achievements', JSON.stringify(collection));
-    showToast('💾 Сохранено в коллекцию!'); renderCollection();
-  };
-
-  // ===== СКАЧИВАНИЕ PNG =====
-  document.getElementById('downloadBtn').onclick = async () => {
-    const preview = document.getElementById('preview');
-    showToast('📥 Генерирую PNG...');
-    try {
-      const canvas = await html2canvas(preview, {
-        backgroundColor: null,
-        scale: 3,
-        useCORS: true,
-        allowTaint: true,
-        logging: false
-      });
-      const link = document.createElement('a');
-      const title = titleInput.value.trim() || 'achievement';
-      link.download = title.replace(/[^a-zA-Z0-9а-яА-Я]/g, '_') + '.png';
-      link.href = canvas.toDataURL('image/png');
-      link.click();
-      showToast('✅ PNG сохранён!');
-    } catch (e) {
-      showToast('❌ Ошибка при сохранении');
-      console.error(e);
+  /* ---- КОПИРОВАНИЕ ССЫЛКИ (исправлено, без внешних зависимостей) ---- */
+  document.getElementById('copyBtn').onclick = function() {
+    var link = buildLink();
+    var box = document.getElementById('linkBox');
+    box.textContent = link;
+    box.classList.add('visible');
+    function done() { showToast('✅ Ссылка скопирована!'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(link).then(done).catch(function() { legacyCopy(link); done(); });
+    } else {
+      legacyCopy(link); done();
     }
   };
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
 
-  function deleteItem(id) { let c = JSON.parse(localStorage.getItem('achievements') || '[]'); c = c.filter(i => i.id !== id); localStorage.setItem('achievements', JSON.stringify(c)); renderCollection(); showToast('🗑️ Удалено'); }
-  function openItem(item) { const p = new URLSearchParams(); p.set('style', item.style || 'xbox'); p.set('color', item.color || 'green'); if (item.iconType === 'custom' && item.iconUrl) { p.set('icon', 'custom'); p.set('iconUrl', item.iconUrl); } else { p.set('icon', item.icon || 'diamond'); } if (item.title && item.title !== 'Без заголовка') p.set('title', item.title); if (item.subtitle) p.set('subtitle', item.subtitle); window.open(window.location.pathname + '?' + p.toString(), '_blank'); }
-  function copyItemLink(item) { const p = new URLSearchParams(); p.set('style', item.style || 'xbox'); p.set('color', item.color || 'green'); if (item.iconType === 'custom' && item.iconUrl) { p.set('icon', 'custom'); p.set('iconUrl', item.iconUrl); } else { p.set('icon', item.icon || 'diamond'); } if (item.title && item.title !== 'Без заголовка') p.set('title', item.title); if (item.subtitle) p.set('subtitle', item.subtitle); navigator.clipboard.writeText(window.location.pathname + '?' + p.toString()).then(() => showToast('✅ Ссылка скопирована!')); }
+  /* ---- СОХРАНЕНИЕ В КОЛЛЕКЦИЮ ---- */
+  document.getElementById('saveBtn').onclick = function() {
+    var title = titleInput.value.trim();
+    var subtitle = subtitleInput.value.trim();
+    if (!title && !subtitle) { showToast('⚠️ Заполни хотя бы одно поле'); return; }
+    var collection = JSON.parse(localStorage.getItem('achievements') || '[]');
+    collection.unshift({
+      id: Date.now(),
+      style: currentStyle,
+      color: currentColor,
+      iconType: iconType,
+      icon: currentIcon,
+      iconUrl: customIconBase64 || customIconUrl,
+      title: title || 'Без заголовка',
+      subtitle: subtitle,
+      createdAt: new Date().toISOString()
+    });
+    localStorage.setItem('achievements', JSON.stringify(collection));
+    showToast('💾 Сохранено в коллекцию!');
+    renderCollection();
+  };
+
+  /* ---- СКАЧИВАНИЕ PNG (чистый Canvas API, без html2canvas) ---- */
+  document.getElementById('downloadBtn').onclick = function() {
+    showToast('📥 Генерирую PNG...');
+    drawPNG(currentStyle, currentColor, iconType, currentIcon, customIconBase64 || customIconUrl,
+      titleInput.value.trim() || 'Achievement unlocked',
+      subtitleInput.value.trim() || '0G - Achievement');
+  };
+
+  function loadImg(src) {
+    return new Promise(function(resolve, reject) {
+      var img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = function() { resolve(img); };
+      img.onerror = reject;
+      img.src = src;
+    });
+  }
+
+  function svgToImg(svgStr) {
+    var withNs = svgStr.indexOf('xmlns') === -1 ? svgStr.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"') : svgStr;
+    var url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(withNs);
+    return loadImg(url);
+  }
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+    var words = String(text).split(' ');
+    var line = '';
+    var lines = [];
+    for (var i = 0; i < words.length; i++) {
+      var test = line + words[i] + ' ';
+      if (ctx.measureText(test).width > maxWidth && line !== '') {
+        lines.push(line.trim());
+        line = words[i] + ' ';
+      } else {
+        line = test;
+      }
+    }
+    lines.push(line.trim());
+    for (var j = 0; j < lines.length; j++) ctx.fillText(lines[j], x, y + j * lineHeight);
+    return lines.length;
+  }
+
+  async function drawPNG(style, color, iType, iKey, iSrc, title, subtitle) {
+    var pal = PALETTES[color] || PALETTES.green;
+    var W = 900, H = 300;
+    var canvas = document.createElement('canvas');
+    canvas.width = W; canvas.height = H;
+    var ctx = canvas.getContext('2d');
+
+    var bg = ctx.createRadialGradient(W/2, H/2, 20, W/2, H/2, W/2);
+    bg.addColorStop(0, pal.bg1);
+    bg.addColorStop(1, pal.bg2);
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    var pillW, pillH, pillX, pillY, radius, bgGrad, border, titleColor, subColor, titleSize, subSize, iconSize, iconX, textX;
+
+    if (style === 'xbox') {
+      pillW = 620; pillH = 110; radius = 55;
+      pillX = (W - pillW) / 2; pillY = (H - pillH) / 2;
+      bgGrad = ctx.createLinearGradient(0, pillY, 0, pillY + pillH);
+      bgGrad.addColorStop(0, '#4a4a4a'); bgGrad.addColorStop(0.5, '#2a2a2a'); bgGrad.addColorStop(1, '#1a1a1a');
+      border = '#555';
+      titleColor = '#ccc'; subColor = '#fff';
+      titleSize = 24; subSize = 36;
+      iconSize = 84; iconX = pillX + 16; textX = pillX + 124;
+    } else if (style === 'steam') {
+      pillW = 760; pillH = 130; radius = 14;
+      pillX = (W - pillW) / 2; pillY = (H - pillH) / 2;
+      bgGrad = ctx.createLinearGradient(0, pillY, 0, pillY + pillH);
+      bgGrad.addColorStop(0, '#1b2838'); bgGrad.addColorStop(1, '#0e1621');
+      border = 'rgba(103,193,245,0.4)';
+      titleColor = '#67c1f5'; subColor = '#c7d5e0';
+      titleSize = 30; subSize = 26;
+      iconSize = 96; iconX = pillX + 20; textX = pillX + 136;
+    } else {
+      pillW = 760; pillH = 125; radius = 20;
+      pillX = (W - pillW) / 2; pillY = (H - pillH) / 2;
+      bgGrad = ctx.createLinearGradient(0, pillY, 0, pillY + pillH);
+      bgGrad.addColorStop(0, '#003087'); bgGrad.addColorStop(1, '#001e50');
+      border = 'rgba(255,255,255,0.25)';
+      titleColor = '#fff'; subColor = 'rgba(255,255,255,0.9)';
+      titleSize = 30; subSize = 26;
+      iconSize = 96; iconX = pillX + 20; textX = pillX + 136;
+    }
+
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,0.5)';
+    ctx.shadowBlur = 30;
+    ctx.shadowOffsetY = 8;
+    roundRect(ctx, pillX, pillY, pillW, pillH, radius);
+    ctx.fillStyle = bgGrad;
+    ctx.fill();
+    ctx.restore();
+    ctx.lineWidth = style === 'xbox' ? 4 : 2;
+    ctx.strokeStyle = border;
+    roundRect(ctx, pillX, pillY, pillW, pillH, radius);
+    ctx.stroke();
+
+    var shine = ctx.createLinearGradient(0, pillY, 0, pillY + pillH / 2);
+    shine.addColorStop(0, 'rgba(255,255,255,0.15)');
+    shine.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.save();
+    roundRect(ctx, pillX, pillY, pillW, pillH, radius);
+    ctx.clip();
+    ctx.fillStyle = shine;
+    ctx.fillRect(pillX, pillY, pillW, pillH / 2);
+    ctx.restore();
+
+    var iconY = pillY + (pillH - iconSize) / 2;
+
+    if (style === 'xbox') {
+      var cg = ctx.createRadialGradient(iconX + iconSize*0.3, iconY + iconSize*0.3, 4, iconX + iconSize/2, iconY + iconSize/2, iconSize/2);
+      cg.addColorStop(0, '#5cbf2a');
+      cg.addColorStop(1, '#2d8a1a');
+      ctx.beginPath();
+      ctx.arc(iconX + iconSize/2, iconY + iconSize/2, iconSize/2, 0, Math.PI*2);
+      ctx.fillStyle = cg;
+      ctx.fill();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = '#7dd84a';
+      ctx.stroke();
+    } else {
+      ctx.beginPath();
+      ctx.arc(iconX + iconSize/2, iconY + iconSize/2, iconSize/2, 0, Math.PI*2);
+      ctx.fillStyle = 'rgba(255,255,255,0.08)';
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = style === 'steam' ? 'rgba(103,193,245,0.4)' : 'rgba(255,255,255,0.25)';
+      ctx.stroke();
+    }
+
+    var innerPad = style === 'xbox' ? iconSize * 0.22 : 6;
+    var innerSize = iconSize - innerPad * 2;
+    var innerX = iconX + innerPad;
+    var innerY = iconY + innerPad;
+
+    try {
+      var img;
+      if (iType === 'custom' && iSrc) {
+        img = await loadImg(iSrc);
+      } else {
+        img = await svgToImg(ICONS[iKey] || ICONS.diamond);
+      }
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(iconX + iconSize/2, iconY + iconSize/2, iconSize/2 - 2, 0, Math.PI*2);
+      ctx.clip();
+      if (iType === 'custom') {
+        var scale = Math.max(innerSize / img.width, innerSize / img.height);
+        var dw = img.width * scale, dh = img.height * scale;
+        ctx.drawImage(img, innerX + (innerSize - dw)/2, innerY + (innerSize - dh)/2, dw, dh);
+      } else {
+        ctx.drawImage(img, innerX, innerY, innerSize, innerSize);
+      }
+      ctx.restore();
+    } catch (e) {
+      ctx.fillStyle = '#fff';
+      ctx.beginPath();
+      ctx.arc(iconX + iconSize/2, iconY + iconSize/2, innerSize/2, 0, Math.PI*2);
+      ctx.fill();
+    }
+
+    var maxTextW = pillX + pillW - textX - 24;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.shadowColor = 'rgba(0,0,0,0.5)';
+    ctx.shadowBlur = 4;
+    ctx.shadowOffsetY = 2;
+
+    var subLines = Math.max(1, Math.ceil(subtitle.length / 40));
+    var titleLines = Math.max(1, Math.ceil(title.length / 45));
+    var blockH = titleSize * 1.3 * titleLines + subSize * 1.3 * subLines + 8;
+    var curY = pillY + (pillH - blockH) / 2 + titleSize * 0.7;
+
+    ctx.fillStyle = titleColor;
+    ctx.font = '400 ' + titleSize + 'px "Segoe UI", Arial, sans-serif';
+    var usedLines = wrapText(ctx, title, textX, curY, maxTextW, titleSize * 1.3);
+    curY += usedLines * titleSize * 1.3 + 8;
+
+    ctx.fillStyle = subColor;
+    ctx.font = (style === 'xbox' ? '700 ' : '600 ') + subSize + 'px "Segoe UI", Arial, sans-serif';
+    wrapText(ctx, subtitle, textX, curY, maxTextW, subSize * 1.3);
+
+    ctx.shadowColor = 'transparent';
+
+    var link = document.createElement('a');
+    var name = (titleInput.value.trim() || 'achievement').replace(/[^a-zA-Z0-9а-яА-Я]/g, '_');
+    link.download = name + '.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    showToast('✅ PNG сохранён!');
+  }
+
+  /* ---- КОЛЛЕКЦИЯ ---- */
+  function deleteItem(id) {
+    var c = JSON.parse(localStorage.getItem('achievements') || '[]');
+    c = c.filter(function(i) { return i.id !== id; });
+    localStorage.setItem('achievements', JSON.stringify(c));
+    renderCollection();
+    showToast('🗑️ Удалено');
+  }
+  function itemQuery(item) {
+    var p = new URLSearchParams();
+    p.set('style', item.style || 'xbox');
+    p.set('color', item.color || 'green');
+    if (item.iconType === 'custom' && item.iconUrl) { p.set('icon', 'custom'); p.set('iconUrl', item.iconUrl); }
+    else { p.set('icon', item.icon || 'diamond'); }
+    if (item.title && item.title !== 'Без заголовка') p.set('title', item.title);
+    if (item.subtitle) p.set('subtitle', item.subtitle);
+    return window.location.pathname + '?' + p.toString();
+  }
+  window.openItem = function(item) { window.open(itemQuery(item), '_blank'); };
+  window.copyItemLink = function(item) {
+    var link = itemQuery(item);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(link).then(function() { showToast('✅ Ссылка скопирована!'); });
+    } else { legacyCopy(link); showToast('✅ Ссылка скопирована!'); }
+  };
+  window.downloadItem = function(item) {
+    drawPNG(item.style || 'xbox', item.color || 'green', item.iconType || 'preset', item.icon || 'diamond',
+      item.iconUrl || '', item.title || 'Achievement unlocked', item.subtitle || '');
+  };
 
   function renderCollection() {
-    const list = document.getElementById('collectionList');
-    const c = JSON.parse(localStorage.getItem('achievements') || '[]');
+    var list = document.getElementById('collectionList');
+    var c = JSON.parse(localStorage.getItem('achievements') || '[]');
     if (c.length === 0) { list.innerHTML = '<div class="empty">Коллекция пуста. Создай первую ачивку! 🎯</div>'; return; }
     list.className = 'collection-list';
-    list.innerHTML = c.map(item => {
-      let iconHtml = '';
-      if (item.iconType === 'custom' && item.iconUrl) iconHtml = `<img src="${item.iconUrl}" style="width:100%;height:100%;object-fit:cover">`;
-      else iconHtml = ICONS[item.icon] || ICONS.diamond;
-      return `<div class="collection-item"><div class="mini-icon" style="position:static;transform:none;width:40px;height:40px;flex-shrink:0">${iconHtml}</div><div class="collection-info"><div class="collection-title">${escapeHtml(item.title)}</div>${item.subtitle ? `<div class="collection-sub">${escapeHtml(item.subtitle)}</div>` : ''}</div><div class="collection-actions"><button class="icon-btn" onclick='openItem(${JSON.stringify(item).replace(/'/g,"\\'")})' title="Открыть">👁️</button><button class="icon-btn" onclick='copyItemLink(${JSON.stringify(item).replace(/'/g,"\\'")})' title="Скопировать">📋</button><button class="icon-btn danger" onclick="deleteItem(${item.id})" title="Удалить">🗑️</button></div></div>`;
+    list.innerHTML = c.map(function(item) {
+      var iconHtml = (item.iconType === 'custom' && item.iconUrl)
+        ? '<img src="' + item.iconUrl + '" style="width:100%;height:100%;object-fit:cover">'
+        : (ICONS[item.icon] || ICONS.diamond);
+      var safe = JSON.stringify(item).replace(/'/g, "&#39;").replace(/"/g, '&quot;');
+      return '<div class="collection-item">' +
+        '<div class="mini-icon" style="position:static;transform:none;width:40px;height:40px;flex-shrink:0">' + iconHtml + '</div>' +
+        '<div class="collection-info"><div class="collection-title">' + escapeHtml(item.title) + '</div>' +
+        (item.subtitle ? '<div class="collection-sub">' + escapeHtml(item.subtitle) + '</div>' : '') + '</div>' +
+        '<div class="collection-actions">' +
+        '<button class="icon-btn" onclick=\'openItem(' + safe + ')\' title="Открыть">👁️</button>' +
+        '<button class="icon-btn" onclick=\'copyItemLink(' + safe + ')\' title="Скопировать ссылку">📋</button>' +
+        '<button class="icon-btn" onclick=\'downloadItem(' + safe + ')\' title="Скачать PNG">📥</button>' +
+        '<button class="icon-btn danger" onclick="deleteItem(' + item.id + ')" title="Удалить">🗑️</button>' +
+        '</div></div>';
     }).join('');
   }
 
-  const TEMPLATES = [
-    { style: 'xbox', color: 'green', icon: 'trophy', title: 'Achievement unlocked', subtitle: '0G - Achievement' },
+  /* ---- ШАБЛОНЫ ---- */
+  var TEMPLATES = [
+    { style: 'xbox', color: 'green', icon: 'trophy', title: 'Achievement unlocked', subtitle: 'Прийти на учебу единственным из класса' },
     { style: 'steam', color: 'blue', icon: 'trophy', title: 'Достижение разблокировано', subtitle: 'Пройти игру на максимальной сложности' },
     { style: 'playstation', color: 'blue', icon: 'shield', title: 'Трофей получен', subtitle: 'Собрать все коллекционные предметы' },
     { style: 'xbox', color: 'red', icon: 'fire', title: 'Achievement unlocked', subtitle: '7 дней подряд без пропусков' },
     { style: 'steam', color: 'purple', icon: 'music', title: 'Саундтрек жизни', subtitle: 'Послушать альбом от начала до конца' },
-    { style: 'playstation', color: 'gold', icon: 'crown', title: 'Королевский статус', subtitle: 'Достичь максимального уровня' }
+    { style: 'playstation', color: 'gold', icon: 'crown', title: 'Королевский статус', subtitle: 'Достичь максимального уровня' },
+    { style: 'xbox', color: 'green', icon: 'heart', title: 'Achievement unlocked', subtitle: 'С днём рождения! Новый уровень прожит' },
+    { style: 'playstation', color: 'purple', icon: 'moon', title: 'Ночной охотник', subtitle: 'Не спать до трёх часов ночи' }
   ];
 
-  function renderTemplates() {
-    const list = document.getElementById('templateList');
-    list.innerHTML = TEMPLATES.map((t, i) => `<div class="template-item" onclick="applyTemplate(${i})"><div class="template-icon">${ICONS[t.icon] ? ICONS[t.icon].replace('<svg','<svg style="width:32px;height:32px"') : '🎯'}</div><div class="template-info"><div class="template-title">${escapeHtml(t.title)}</div><div class="template-sub">${escapeHtml(t.subtitle)}</div></div></div>`).join('');
-  }
-
-  function applyTemplate(i) {
-    const t = TEMPLATES[i];
+  window.applyTemplate = function(i) {
+    var t = TEMPLATES[i];
     currentStyle = t.style; currentColor = t.color; currentIcon = t.icon; iconType = 'preset';
-    titleInput.value = t.title; subtitleInput.value = t.subtitle;
-    document.querySelectorAll('.style-option').forEach(e => e.classList.remove('active'));
-    document.querySelector(`.style-option[data-style="${t.style}"]`).classList.add('active');
-    document.querySelectorAll('.color-option').forEach(e => e.classList.remove('active'));
-    document.querySelector(`.color-option[data-color="${t.color}"]`).classList.add('active');
-    document.querySelectorAll('.switch-btn').forEach(e => e.classList.remove('active'));
-    document.querySelector('.switch-btn[data-type="preset"]').classList.add('active');
+    customIconUrl = ''; customIconBase64 = '';
+    titleInput.value = t.title;
+    subtitleInput.value = t.subtitle;
+    document.querySelectorAll('.style-option').forEach(function(e) { e.classList.remove('active'); });
+    var so = document.querySelector('.style-option[data-style="' + t.style + '"]');
+    if (so) so.classList.add('active');
+    document.querySelectorAll('.color-option').forEach(function(e) { e.classList.remove('active'); });
+    var co = document.querySelector('.color-option[data-color="' + t.color + '"]');
+    if (co) co.classList.add('active');
+    document.querySelectorAll('.switch-btn').forEach(function(e) { e.classList.remove('active'); });
+    var sw = document.querySelector('.switch-btn[data-type="preset"]');
+    if (sw) sw.classList.add('active');
     document.getElementById('presetIconsArea').style.display = 'block';
     document.getElementById('customImageArea').classList.remove('visible');
-    document.querySelectorAll('.icon-option').forEach(e => e.classList.remove('active'));
-    const idx = Object.keys(ICONS).indexOf(t.icon);
-    if (idx >= 0) document.querySelectorAll('.icon-option')[idx].classList.add('active');
-    updatePreview(); window.scrollTo({ top: 0, behavior: 'smooth' }); showToast('✨ Шаблон применён!');
+    document.querySelectorAll('.icon-option').forEach(function(e) { e.classList.remove('active'); });
+    var idx = Object.keys(ICONS).indexOf(t.icon);
+    var opts = document.querySelectorAll('.icon-option');
+    if (idx >= 0 && opts[idx]) opts[idx].classList.add('active');
+    updatePreview();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    showToast('✨ Шаблон применён!');
+  };
+
+  function renderTemplates() {
+    var list = document.getElementById('templateList');
+    list.innerHTML = TEMPLATES.map(function(t, i) {
+      return '<div class="template-item" onclick="applyTemplate(' + i + ')">' +
+        '<div class="template-icon" style="width:32px;height:32px;flex-shrink:0">' + (ICONS[t.icon] || '') + '</div>' +
+        '<div class="template-info"><div class="template-title">' + escapeHtml(t.title) + '</div>' +
+        '<div class="template-sub">' + escapeHtml(t.subtitle) + '</div></div></div>';
+    }).join('');
   }
 
-  function escapeHtml(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-  function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2500); }
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
 
-  renderTemplates(); renderCollection(); updatePreview();
+  function showToast(msg) {
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._timer);
+    t._timer = setTimeout(function() { t.classList.remove('show'); }, 2500);
+  }
+
+  renderTemplates();
+  renderCollection();
+  updatePreview();
 }
 </script>
 </body>
