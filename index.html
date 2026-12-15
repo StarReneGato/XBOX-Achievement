@@ -35,21 +35,22 @@
   @keyframes raysFadeIn { to { opacity: 1; } }
   @keyframes raysFadeOut { to { opacity: 0; } }
 
-  .achievement-wrapper { position: fixed; display: flex; align-items: center; }
+  .achievement-wrapper { position: fixed; display: flex; align-items: center; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 90%; max-width: 700px; }
 
   /* XBOX 360 */
-  body.xbox .achievement-wrapper { bottom: 30px; left: 50%; transform: translateX(-50%); width: auto; max-width: 440px; }
-  body.xbox .achievement { display: flex; align-items: center; min-height: 64px; padding: 10px 24px 10px 10px; background: linear-gradient(180deg, #4a4a4a 0%, #2a2a2a 50%, #1a1a1a 100%); border-radius: 32px; border: 2px solid #555; box-shadow: 0 4px 20px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1); opacity: 0; transform: translateY(100px) scale(0.5); animation: xbox360Appear 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s forwards; width: 100%; position: relative; }
+  body.xbox .achievement { display: flex; align-items: center; min-height: 64px; padding: 10px 24px 10px 10px; background: linear-gradient(180deg, #4a4a4a 0%, #2a2a2a 50%, #1a1a1a 100%); border-radius: 32px; border: 2px solid #555; box-shadow: 0 4px 20px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1); opacity: 0; transform: translateY(100px) scale(0.5); animation: xbox360Appear 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s forwards; width: 100%; max-width: 440px; position: relative; }
   @keyframes xbox360Appear { 0% { opacity: 0; transform: translateY(100px) scale(0.5); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
   @keyframes xbox360Disappear { 0% { opacity: 1; transform: translateY(0) scale(1); } 100% { opacity: 0; transform: translateY(100px) scale(0.5); } }
   body.xbox .icon-container { position: relative; left: 0; top: 0; transform: none; width: 48px; height: 48px; flex-shrink: 0; background: radial-gradient(circle at 30% 30%, #5cbf2a, #2d8a1a); border-radius: 50%; border: 2px solid #7dd84a; box-shadow: 0 2px 8px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center; margin-right: 14px; animation: none; }
   body.xbox .icon, body.xbox .icon-img { width: 28px; height: 28px; opacity: 1; transform: none; animation: none; }
+  /* Исправление иконки в Xbox-стиле: скрываем серый круг-фон SVG и делаем иконку белой */
+  body.xbox .icon-container svg circle[r="42"] { opacity: 0; }
+  body.xbox .icon-container svg { filter: grayscale(100%) brightness(1.8); }
   body.xbox .text { padding-left: 0; }
   body.xbox .title { font-size: 13px; font-weight: 400; color: #ccc; margin-bottom: 2px; opacity: 1; transform: none; animation: none; }
   body.xbox .subtitle { font-size: 18px; font-weight: 700; color: #fff; margin-top: 0; opacity: 1; transform: none; animation: none; }
 
   /* STEAM */
-  body.steam .achievement-wrapper { top: 50%; left: 50%; transform: translate(-50%, -50%); width: 90%; max-width: 700px; }
   body.steam .achievement { display: flex; align-items: center; min-height: 85px; padding: 16px 24px 16px 90px; background: linear-gradient(180deg, #1b2838, #0e1621); border-radius: 8px; border: 1px solid rgba(103,193,245,0.3); box-shadow: 0 10px 40px rgba(0,0,0,0.6), 0 0 40px rgba(103,193,245,0.2); opacity: 0; transform: translateX(-100px); animation: steamSlide 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.5s forwards; width: 100%; position: relative; }
   @keyframes steamSlide { 0% { opacity: 0; transform: translateX(-100px); } 70% { transform: translateX(10px); } 100% { opacity: 1; transform: translateX(0); } }
   @keyframes steamSlideOut { 0% { opacity: 1; transform: translateX(0); } 100% { opacity: 0; transform: translateX(100px); } }
@@ -57,7 +58,6 @@
   body.steam .achievement::after { content: ''; position: absolute; top: 0; left: -100%; width: 60%; height: 100%; background: linear-gradient(90deg, transparent, rgba(103,193,245,0.15), transparent); animation: shine 1.2s ease 1.5s forwards; pointer-events: none; }
 
   /* PLAYSTATION */
-  body.playstation .achievement-wrapper { top: 50%; left: 50%; transform: translate(-50%, -50%); width: 90%; max-width: 700px; }
   body.playstation .achievement { display: flex; align-items: center; min-height: 80px; padding: 16px 24px 16px 90px; background: linear-gradient(180deg, rgba(0,48,135,0.95), rgba(0,30,80,0.95)); border-radius: 12px; border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 10px 40px rgba(0,0,0,0.6), 0 0 50px rgba(0,48,135,0.4); opacity: 0; transform: translateY(-80px); animation: psDrop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.4s forwards; width: 100%; position: relative; }
   @keyframes psDrop { 0% { opacity: 0; transform: translateY(-80px); } 60% { transform: translateY(10px); } 100% { opacity: 1; transform: translateY(0); } }
   @keyframes psDropOut { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(80px); } }
@@ -94,11 +94,6 @@
   .hide .icon, .hide .icon-img { animation: iconDisappear 0.4s ease forwards; }
   @keyframes iconDisappear { to { opacity: 0; transform: scale(0) rotate(180deg); } }
 
-  .create-btn { position: fixed; padding: 10px 18px; background: rgba(16,124,16,0.9); color: #fff; border: 1px solid rgba(255,255,255,0.2); border-radius: 20px; font-size: 13px; font-weight: 600; text-decoration: none; cursor: pointer; opacity: 0; animation: textFadeIn 0.5s ease 2s forwards; transition: background 0.2s; z-index: 100; }
-  .create-btn:hover { background: rgba(16,180,16,1); }
-  body.xbox .create-btn { top: 20px; right: 20px; }
-  body.steam .create-btn, body.playstation .create-btn { bottom: 20px; right: 20px; }
-
   @media (max-width: 600px) {
     body.xbox .achievement { min-height: 58px; padding: 8px 16px 8px 8px; border-radius: 29px; }
     body.xbox .icon-container { width: 42px; height: 42px; margin-right: 10px; }
@@ -109,7 +104,6 @@
     body.steam .icon-container, body.playstation .icon-container { left: 8px; width: 62px; height: 62px; }
     body.steam .title, body.playstation .title { font-size: 17px; }
     body.steam .subtitle, body.playstation .subtitle { font-size: 14px; }
-    .create-btn { padding: 8px 14px; font-size: 12px; }
   }
 
   /* ===== КОНСТРУКТОР ===== */
@@ -238,7 +232,6 @@
       </div>
     </div>
   </div>
-  <a class="create-btn" id="createBtn" href="?">✨ Создать свою</a>
 </div>
 
 <div id="creatorMode" style="display:none">
@@ -357,7 +350,6 @@ if (isAchievementMode) {
 
 function decode(v, fallback) { return v ? decodeURIComponent(v) : fallback; }
 
-/* ================= РЕЖИМ АЧИВКИ ================= */
 function initAchievement() {
   var style = decode(params.get('style'), 'xbox').toLowerCase();
   var color = decode(params.get('color'), 'green').toLowerCase();
@@ -374,8 +366,6 @@ function initAchievement() {
   } else {
     iconSlot.innerHTML = ICONS[iconType] || ICONS.diamond;
   }
-
-  document.getElementById('createBtn').href = window.location.pathname;
 
   var rays = document.getElementById('rays');
   for (var i = 0; i < 24; i++) {
@@ -432,7 +422,6 @@ function playSound(style) {
   } catch (e) {}
 }
 
-/* ================= КОНСТРУКТОР ================= */
 function initCreator() {
   var currentStyle = 'xbox';
   var currentColor = 'green';
@@ -544,7 +533,6 @@ function initCreator() {
     return base + '?' + p.toString();
   }
 
-  /* ---- КОПИРОВАНИЕ ССЫЛКИ (исправлено, без внешних зависимостей) ---- */
   document.getElementById('copyBtn').onclick = function() {
     var link = buildLink();
     var box = document.getElementById('linkBox');
@@ -568,7 +556,6 @@ function initCreator() {
     document.body.removeChild(ta);
   }
 
-  /* ---- СОХРАНЕНИЕ В КОЛЛЕКЦИЮ ---- */
   document.getElementById('saveBtn').onclick = function() {
     var title = titleInput.value.trim();
     var subtitle = subtitleInput.value.trim();
@@ -590,7 +577,6 @@ function initCreator() {
     renderCollection();
   };
 
-  /* ---- СКАЧИВАНИЕ PNG (чистый Canvas API, без html2canvas) ---- */
   document.getElementById('downloadBtn').onclick = function() {
     showToast('📥 Генерирую PNG...');
     drawPNG(currentStyle, currentColor, iconType, currentIcon, customIconBase64 || customIconUrl,
@@ -794,7 +780,6 @@ function initCreator() {
     showToast('✅ PNG сохранён!');
   }
 
-  /* ---- КОЛЛЕКЦИЯ ---- */
   function deleteItem(id) {
     var c = JSON.parse(localStorage.getItem('achievements') || '[]');
     c = c.filter(function(i) { return i.id !== id; });
@@ -847,7 +832,6 @@ function initCreator() {
     }).join('');
   }
 
-  /* ---- ШАБЛОНЫ ---- */
   var TEMPLATES = [
     { style: 'xbox', color: 'green', icon: 'trophy', title: 'Achievement unlocked', subtitle: 'Прийти на учебу единственным из класса' },
     { style: 'steam', color: 'blue', icon: 'trophy', title: 'Достижение разблокировано', subtitle: 'Пройти игру на максимальной сложности' },
