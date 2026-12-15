@@ -220,7 +220,10 @@
   .switch-btn.active { border-color: #107C10; background: rgba(16,124,16,0.15); }
   .switch-btn:hover { border-color: rgba(16,124,16,0.5); }
 
-  .icons-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)); gap: 8px; }
+  .icons-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 8px; }
+@media (max-width: 600px) {
+  .icons-grid { grid-template-columns: repeat(5, 1fr); }
+}
   .icon-option { aspect-ratio: 1; background: rgba(0,0,0,0.4); border: 2px solid rgba(255,255,255,0.1); border-radius: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; padding: 6px; }
   .icon-option:hover { border-color: rgba(16,124,16,0.5); transform: translateY(-2px); }
   .icon-option.active { border-color: #107C10; background: rgba(16,124,16,0.15); box-shadow: 0 0 20px rgba(16,124,16,0.3); }
@@ -512,7 +515,7 @@ function playSound(style) {
 function initCreator() {
   var currentStyle = 'xbox';
   var currentColor = 'green';
-  var currentIcon = 'diamond';
+  var currentIcon = 'trophy';
   var iconType = 'preset';
   var customIconUrl = '';
   var customIconBase64 = '';
@@ -546,8 +549,9 @@ function initCreator() {
     };
   });
 
-  var grid = document.getElementById('iconsGrid');
+    var grid = document.getElementById('iconsGrid');
   Object.keys(ICONS).forEach(function(key) {
+    if (key === 'diamond') return; // убираем серый шар из списка
     var el = document.createElement('div');
     el.className = 'icon-option' + (key === currentIcon ? ' active' : '');
     el.innerHTML = ICONS[key];
@@ -597,7 +601,8 @@ function initCreator() {
     } else {
       iconSlot.innerHTML = ICONS[currentIcon] || '';
     }
-    document.getElementById('previewTitle').textContent = titleInput.value.trim() || 'Achievement unlocked';
+       if (!ICONS[currentIcon]) currentIcon = 'trophy'; 
+   document.getElementById('previewTitle').textContent = titleInput.value.trim() || 'Achievement unlocked';
     document.getElementById('previewSub').textContent = subtitleInput.value.trim() || '0G - Achievement';
   }
   titleInput.addEventListener('input', updatePreview);
