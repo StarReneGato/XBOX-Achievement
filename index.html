@@ -397,7 +397,7 @@ var ICONS = {
   gamepad: '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="sb" cx="40%" cy="35%"><stop offset="0%" stop-color="#e8e8e8"/><stop offset="100%" stop-color="#505050"/></radialGradient></defs><circle cx="50" cy="50" r="42" fill="url(#sb)"/><rect x="25" y="42" width="50" height="22" rx="11" fill="#fff"/><rect x="32" y="49" width="10" height="3" fill="#888"/><rect x="35.5" y="45.5" width="3" height="10" fill="#888"/><circle cx="62" cy="49" r="2" fill="#888"/><circle cx="67" cy="52" r="2" fill="#888"/><circle cx="57" cy="52" r="2" fill="#888"/><circle cx="62" cy="55" r="2" fill="#888"/></svg>',
   music: '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="sb" cx="40%" cy="35%"><stop offset="0%" stop-color="#e8e8e8"/><stop offset="100%" stop-color="#505050"/></radialGradient></defs><circle cx="50" cy="50" r="42" fill="url(#sb)"/><path d="M 40 65 L 40 35 L 65 30 L 65 60" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="36" cy="65" rx="7" ry="5" fill="#fff"/><ellipse cx="61" cy="60" rx="7" ry="5" fill="#fff"/></svg>',
   fire: '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="sb" cx="40%" cy="35%"><stop offset="0%" stop-color="#e8e8e8"/><stop offset="100%" stop-color="#505050"/></radialGradient></defs><circle cx="50" cy="50" r="42" fill="url(#sb)"/><path d="M 50 25 C 50 25 35 45 35 58 C 35 68 42 75 50 75 C 58 75 65 68 65 58 C 65 45 50 25 50 25 Z" fill="#fff"/><path d="M 50 45 C 50 45 43 55 43 62 C 43 67 46 70 50 70 C 54 70 57 67 57 62 C 57 55 50 45 50 45 Z" fill="#999"/></svg>',
-  moon: '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="sb" cx="40%" cy="35%"><stop offset="0%" stop-color="#e8e8e8"/><stop offset="100%" stop-color="#505050"/></radialGradient></defs><circle cx="50" cy="50" r="42" fill="url(#sb)"/><path d="M 55 28 A 22 22 0 1 0 55 72 A 16 16 0 1 1 55 28 Z" fill="#fff"/><circle cx="62" cy="38" r="1.5" fill="#fff"/><circle cx="68" cy="50" r="1" fill="#fff"/><circle cx="65" cy="62" r="1.5" fill="#fff"/></svg>',
+    moon: '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="sb" cx="40%" cy="35%"><stop offset="0%" stop-color="#e8e8e8"/><stop offset="100%" stop-color="#505050"/></radialGradient><radialGradient id="moonGrad" cx="35%" cy="35%"><stop offset="0%" stop-color="#f5f5f5"/><stop offset="70%" stop-color="#c0c0c0"/><stop offset="100%" stop-color="#808080"/></radialGradient></defs><circle cx="50" cy="50" r="42" fill="url(#sb)"/><circle cx="50" cy="50" r="32" fill="url(#moonGrad)"/><circle cx="38" cy="42" r="6" fill="#a0a0a0" opacity="0.6"/><circle cx="58" cy="38" r="4" fill="#a0a0a0" opacity="0.5"/><circle cx="52" cy="58" r="7" fill="#a0a0a0" opacity="0.6"/><circle cx="38" cy="62" r="3" fill="#a0a0a0" opacity="0.5"/><circle cx="62" cy="55" r="3" fill="#a0a0a0" opacity="0.4"/><circle cx="45" cy="48" r="2" fill="#a0a0a0" opacity="0.5"/></svg>',
   shield: '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="sb" cx="40%" cy="35%"><stop offset="0%" stop-color="#e8e8e8"/><stop offset="100%" stop-color="#505050"/></radialGradient></defs><circle cx="50" cy="50" r="42" fill="url(#sb)"/><path d="M 50 25 L 70 35 L 70 55 Q 70 68 50 78 Q 30 68 30 55 L 30 35 Z" fill="#fff"/><path d="M 50 40 L 55 50 L 65 50 L 57 57 L 60 67 L 50 61 L 40 67 L 43 57 L 35 50 L 45 50 Z" fill="#999"/></svg>'
 };
 
@@ -515,7 +515,7 @@ function playSound(style) {
 function initCreator() {
   var currentStyle = 'xbox';
   var currentColor = 'green';
-  var currentIcon = 'trophy';
+  var currentIcon = 'diamond';
   var iconType = 'preset';
   var customIconUrl = '';
   var customIconBase64 = '';
@@ -551,7 +551,7 @@ function initCreator() {
 
     var grid = document.getElementById('iconsGrid');
   Object.keys(ICONS).forEach(function(key) {
-    if (key === 'diamond') return; // убираем серый шар из списка
+    if (key === 'fire') return; // убираем огонь, diamond возвращаем
     var el = document.createElement('div');
     el.className = 'icon-option' + (key === currentIcon ? ' active' : '');
     el.innerHTML = ICONS[key];
