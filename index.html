@@ -36,18 +36,91 @@
   @keyframes raysFadeOut { to { opacity: 0; } }
 
 .achievement-wrapper { position: fixed; display: flex; align-items: center; justify-content: center; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 90%; max-width: 700px; }
-  /* XBOX 360 */
-  body.xbox .achievement { display: flex; align-items: center; min-height: 64px; padding: 10px 24px 10px 10px; background: linear-gradient(180deg, #4a4a4a 0%, #2a2a2a 50%, #1a1a1a 100%); border-radius: 32px; border: 2px solid #555; box-shadow: 0 4px 20px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1); opacity: 0; transform: translateY(100px) scale(0.5); animation: xbox360Appear 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s forwards; width: 100%; max-width: 440px; position: relative; }
-  @keyframes xbox360Appear { 0% { opacity: 0; transform: translateY(100px) scale(0.5); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
-  @keyframes xbox360Disappear { 0% { opacity: 1; transform: translateY(0) scale(1); } 100% { opacity: 0; transform: translateY(100px) scale(0.5); } }
-  body.xbox .icon-container { position: relative; left: 0; top: 0; transform: none; width: 48px; height: 48px; flex-shrink: 0; background: radial-gradient(circle at 30% 30%, #5cbf2a, #2d8a1a); border-radius: 50%; border: 2px solid #7dd84a; box-shadow: 0 2px 8px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center; margin-right: 14px; animation: none; }
-  body.xbox .icon, body.xbox .icon-img { width: 28px; height: 28px; opacity: 1; transform: none; animation: none; }
-  /* Исправление иконки в Xbox-стиле: скрываем серый круг-фон SVG и делаем иконку белой */
-  body.xbox .icon-container svg circle[r="42"] { opacity: 0; }
-  body.xbox .icon-container svg { filter: grayscale(100%) brightness(1.8); }
-  body.xbox .text { padding-left: 0; }
-  body.xbox .title { font-size: 13px; font-weight: 400; color: #ccc; margin-bottom: 2px; opacity: 1; transform: none; animation: none; }
-  body.xbox .subtitle { font-size: 18px; font-weight: 700; color: #fff; margin-top: 0; opacity: 1; transform: none; animation: none; }
+/* XBOX 360 */
+body.xbox .achievement-wrapper { justify-content: flex-start; }
+
+body.xbox .xbox-icon {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  background: radial-gradient(circle at 30% 30%, #5cbf2a, #2d8a1a);
+  border-radius: 50%;
+  border: 2px solid #7dd84a;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 14px;
+  z-index: 3;
+  opacity: 0;
+  transform: translateY(60px) scale(0.3);
+  animation: xboxIconPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s forwards;
+}
+@keyframes xboxIconPop {
+  0%   { opacity: 0; transform: translateY(60px) scale(0.3); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+body.xbox .achievement {
+  display: flex;
+  align-items: center;
+  min-height: 64px;
+  padding: 10px 24px 10px 14px;
+  background: linear-gradient(180deg, #4a4a4a 0%, #2a2a2a 50%, #1a1a1a 100%);
+  border-radius: 32px;
+  border: 2px solid #555;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1);
+  width: auto;
+  max-width: 440px;
+  position: relative;
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: xboxCapsuleGrow 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.45s forwards;
+}
+@keyframes xboxCapsuleGrow {
+  0%   { opacity: 0; transform: scaleX(0); }
+  100% { opacity: 1; transform: scaleX(1); }
+}
+
+body.xbox .icon, body.xbox .icon-img { width: 28px; height: 28px; opacity: 1; transform: none; animation: none; }
+body.xbox .icon-container svg circle[r="42"] { opacity: 0; }
+body.xbox .icon-container svg { filter: grayscale(100%) brightness(1.8); }
+body.xbox .text { padding-left: 0; }
+
+body.xbox .title {
+  font-size: 13px;
+  font-weight: 400;
+  color: #ccc;
+  margin-bottom: 2px;
+  opacity: 0;
+  animation: xboxTextIn 0.35s ease 0.7s forwards;
+}
+body.xbox .subtitle {
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+  margin-top: 0;
+  opacity: 0;
+  animation: xboxTextIn 0.35s ease 0.8s forwards;
+}
+@keyframes xboxTextIn {
+  0%   { opacity: 0; transform: translateY(6px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Исчезновение Xbox */
+body.xbox.hide .xbox-icon { animation: xboxIconOut 0.35s ease forwards; }
+body.xbox.hide .achievement { animation: xboxCapsuleOut 0.4s ease forwards; }
+@keyframes xboxIconOut {
+  0%   { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(60px) scale(0.3); }
+}
+@keyframes xboxCapsuleOut {
+  0%   { opacity: 1; transform: scaleX(1); }
+  100% { opacity: 0; transform: scaleX(0); }
+}
 
   /* STEAM */
   body.steam .achievement { display: flex; align-items: center; min-height: 85px; padding: 16px 24px 16px 90px; background: linear-gradient(180deg, #1b2838, #0e1621); border-radius: 8px; border: 1px solid rgba(103,193,245,0.3); box-shadow: 0 10px 40px rgba(0,0,0,0.6), 0 0 40px rgba(103,193,245,0.2); opacity: 0; transform: translateX(-100px); animation: steamSlide 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.5s forwards; width: 100%; position: relative; }
@@ -94,15 +167,11 @@
   @keyframes iconDisappear { to { opacity: 0; transform: scale(0) rotate(180deg); } }
 
   @media (max-width: 600px) {
-    body.xbox .achievement { min-height: 58px; padding: 8px 16px 8px 8px; border-radius: 29px; }
-    body.xbox .icon-container { width: 42px; height: 42px; margin-right: 10px; }
-    body.xbox .icon, body.xbox .icon-img { width: 24px; height: 24px; }
-    body.xbox .title { font-size: 11px; }
-    body.xbox .subtitle { font-size: 15px; }
-    body.steam .achievement, body.playstation .achievement { min-height: 75px; padding: 12px 18px 12px 75px; }
-    body.steam .icon-container, body.playstation .icon-container { left: 8px; width: 62px; height: 62px; }
-    body.steam .title, body.playstation .title { font-size: 17px; }
-    body.steam .subtitle, body.playstation .subtitle { font-size: 14px; }
+body.xbox .xbox-icon { width: 42px; height: 42px; margin-right: 10px; }
+body.xbox .icon, body.xbox .icon-img { width: 24px; height: 24px; }
+body.xbox .achievement { min-height: 58px; padding: 8px 16px 8px 12px; border-radius: 29px; }
+body.xbox .title { font-size: 11px; }
+body.xbox .subtitle { font-size: 15px; }
   }
 
   /* ===== КОНСТРУКТОР ===== */
@@ -222,13 +291,12 @@
 <div id="achievementMode" style="display:none">
   <div class="rays" id="rays"></div>
   <div class="glow"></div>
-  <div class="achievement-wrapper" id="wrapper">
-    <div class="achievement" id="achievement">
-      <div class="icon-container"><div id="icon-slot"></div></div>
-      <div class="text">
-        <div class="title" id="title"></div>
-        <div class="subtitle" id="subtitle"></div>
-      </div>
+<div class="achievement-wrapper" id="wrapper">
+  <div class="icon-container xbox-icon" id="xboxIcon"><div id="icon-slot"></div></div>
+  <div class="achievement" id="achievement">
+    <div class="text">
+      <div class="title" id="title"></div>
+      <div class="subtitle" id="subtitle"></div>
     </div>
   </div>
 </div>
