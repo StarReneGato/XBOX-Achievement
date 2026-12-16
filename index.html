@@ -149,15 +149,14 @@
   .style-option:hover { border-color: rgba(16,124,16,0.5); transform: translateY(-2px); }
   .style-option.active { border-color: #107C10; background: rgba(16,124,16,0.15); box-shadow: 0 0 20px rgba(16,124,16,0.3); }
   .style-option .style-name { font-size: 14px; font-weight: 600; margin-top: 8px; }
-  .style-logo { height: 52px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px; }
-  .style-logo svg { width: 46px; height: 46px; display: block; transition: transform 0.2s, filter 0.2s; }
-  .style-option:hover .style-logo svg { transform: scale(1.08); }
-  .style-xbox .style-logo svg { filter: drop-shadow(0 0 6px rgba(125,216,74,0.35)); }
-  .style-xbox.active .style-logo svg, .style-xbox:hover .style-logo svg { filter: drop-shadow(0 0 12px rgba(125,216,74,0.7)); }
-  .style-steam .style-logo svg { filter: drop-shadow(0 0 6px rgba(103,193,245,0.3)); }
-  .style-steam.active .style-logo svg, .style-steam:hover .style-logo svg { filter: drop-shadow(0 0 12px rgba(103,193,245,0.65)); }
-  .style-playstation .style-logo svg { filter: drop-shadow(0 0 6px rgba(0,120,255,0.35)); }
-  .style-playstation.active .style-logo svg, .style-playstation:hover .style-logo svg { filter: drop-shadow(0 0 12px rgba(0,120,255,0.7)); }
+  .style-logo img { width: 46px; height: 46px; object-fit: contain; border-radius: 10px; background: #fff; padding: 3px; transition: transform 0.2s, filter 0.2s; }
+  .style-option:hover .style-logo img { transform: scale(1.08); }
+  .style-xbox .style-logo img { filter: drop-shadow(0 0 6px rgba(125,216,74,0.35)); }
+  .style-xbox.active .style-logo img, .style-xbox:hover .style-logo img { filter: drop-shadow(0 0 12px rgba(125,216,74,0.7)); }
+  .style-steam .style-logo img { filter: drop-shadow(0 0 6px rgba(103,193,245,0.3)); }
+  .style-steam.active .style-logo img, .style-steam:hover .style-logo img { filter: drop-shadow(0 0 12px rgba(103,193,245,0.65)); }
+  .style-playstation .style-logo img { filter: drop-shadow(0 0 6px rgba(0,120,255,0.35)); }
+  .style-playstation.active .style-logo img, .style-playstation:hover .style-logo img { filter: drop-shadow(0 0 12px rgba(0,120,255,0.7)); }
   .icon-type-switch { display: flex; gap: 8px; margin-bottom: 12px; }
   .switch-btn { flex: 1; padding: 10px; background: rgba(0,0,0,0.4); border: 2px solid rgba(255,255,255,0.1); border-radius: 8px; cursor: pointer; text-align: center; font-size: 13px; font-weight: 600; transition: all 0.2s; }
   .switch-btn.active { border-color: #107C10; background: rgba(16,124,16,0.15); }
@@ -256,46 +255,18 @@
         <label>Стиль</label>
         <div class="style-grid" id="styleGrid">
           <div class="style-option style-xbox active" data-style="xbox">
-            <div class="style-logo">
-              <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                  <radialGradient id="xbS" cx="35%" cy="30%" r="85%"><stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#ececec"/><stop offset="100%" stop-color="#b9b9b9"/></radialGradient>
-                  <radialGradient id="xbX" cx="50%" cy="45%" r="62%"><stop offset="0%" stop-color="#8fd400"/><stop offset="60%" stop-color="#2fa000"/><stop offset="100%" stop-color="#008000"/></radialGradient>
-                </defs>
-                <circle cx="50" cy="50" r="46" fill="url(#xbS)"/>
-                <path d="M22 16 C36 28 44 38 50 48 C56 38 64 28 78 16 L78 26 C68 36 58 46 50 56 C42 46 32 36 22 26 Z" fill="url(#xbX)"/>
-                <path d="M22 84 C36 72 44 62 50 52 C56 62 64 72 78 84 L78 74 C68 64 58 54 50 44 C42 54 32 64 22 74 Z" fill="url(#xbX)"/>
-              </svg>
-            </div>
+            <div class="style-logo"><img src="xbox.png" alt="Xbox 360"></div>
             <div class="style-name">Xbox 360</div>
           </div>
           <div class="style-option style-steam" data-style="steam">
-            <div class="style-logo">
-              <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                <defs><linearGradient id="stB" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0d1b2a"/><stop offset="60%" stop-color="#14344f"/><stop offset="100%" stop-color="#1f7fb0"/></linearGradient></defs>
-                <circle cx="50" cy="50" r="46" fill="url(#stB)"/>
-                <path d="M2 44 L38 54 L46 46 L60 32 L66 38 L50 52 L42 60 L2 52 Z" fill="#fff"/>
-                <circle cx="66" cy="36" r="20" fill="#fff"/>
-                <circle cx="66" cy="36" r="13" fill="url(#stB)"/>
-                <circle cx="66" cy="36" r="8" fill="#fff"/>
-                <circle cx="35" cy="68" r="14" fill="#fff"/>
-                <path d="M27 62 C30 55 39 53 45 58 L40 66 C36 62 31 62 27 66 Z" fill="url(#stB)"/>
-              </svg>
-            </div>
+            <div class="style-logo"><img src="steam.png" alt="Steam"></div>
             <div class="style-name">Steam</div>
           </div>
           <div class="style-option style-playstation" data-style="playstation">
-            <div class="style-logo">
-              <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                <g fill="#fff">
-                  <path d="M45 12 L45 78 L57 82 L57 34 C57 28 65 28 65 34 L65 48 C76 51 84 45 84 34 C84 21 70 15 45 12 Z"/>
-                  <path d="M16 62 C8 66 10 71 20 74 L40 80 L40 71 L26 67 C22 66 22 63 26 62 L40 58 L40 50 L16 62 Z"/>
-                  <path d="M60 56 L60 65 L76 60 C84 57 84 53 76 51 L60 47 L60 55 L70 58 C73 59 73 61 70 62 L60 65 Z"/>
-                </g>
-              </svg>
-            </div>
+            <div class="style-logo"><img src="playstation.png" alt="PlayStation"></div>
             <div class="style-name">PlayStation</div>
           </div>
+        </div>
         </div>
         <label>Тип иконки</label>
         <div class="icon-type-switch">
