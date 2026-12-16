@@ -8,13 +8,15 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { height: 100%; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; color: #fff; }
 
-  body.achievement-mode { overflow: hidden; }
-  body.achievement-mode { background: radial-gradient(ellipse at 50% 50%, #1a2a1a 0%, #0a0e0a 60%, #050805 100%); }
+  body.achievement-mode { overflow: hidden; --bg1:#1a2a1a; --bg2:#050805; --ray:rgba(125,216,74,0.15); --glow1:rgba(16,180,16,0.4); --glow2:rgba(16,124,16,0.1); background: radial-gradient(ellipse at 50% 50%, var(--bg1) 0%, var(--bg2) 60%, #000 100%); }
+  body.achievement-mode.xbox { --bg1:#1a2a1a; --bg2:#050805; --ray:rgba(125,216,74,0.16); --glow1:rgba(16,180,16,0.42); --glow2:rgba(16,124,16,0.12); }
+  body.achievement-mode.steam { --bg1:#262b33; --bg2:#0b0d10; --ray:rgba(139,149,165,0.14); --glow1:rgba(139,149,165,0.28); --glow2:rgba(74,85,104,0.12); }
+  body.achievement-mode.playstation { --bg1:#0a2a4a; --bg2:#03101d; --ray:rgba(0,160,233,0.16); --glow1:rgba(0,160,233,0.36); --glow2:rgba(0,112,209,0.12); }
 
   .rays { position: fixed; inset: 0; opacity: 0; animation: raysFadeIn 1s ease 1.2s forwards, raysFadeOut 0.5s ease 15s forwards; pointer-events: none; }
-  .ray { position: absolute; top: 0; bottom: 0; filter: blur(1px); background: linear-gradient(180deg, transparent, rgba(16,124,16,0.15), transparent); }
+  .ray { position: absolute; top: 0; bottom: 0; filter: blur(1px); background: linear-gradient(180deg, transparent, var(--ray), transparent); }
 
-  .glow { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 340px; height: 340px; border-radius: 50%; opacity: 0; animation: glowPulse 1s ease 0.3s forwards, glowFade 0.5s ease 15s forwards; pointer-events: none; background: radial-gradient(circle, rgba(16,180,16,0.4), rgba(16,124,16,0.1) 40%, transparent 70%); }
+  .glow { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 340px; height: 340px; border-radius: 50%; opacity: 0; animation: glowPulse 1s ease 0.3s forwards, glowFade 0.5s ease 15s forwards; pointer-events: none; background: radial-gradient(circle, var(--glow1), var(--glow2) 40%, transparent 70%); }
 
   @keyframes glowPulse { 0% { opacity: 0; transform: translate(-50%, -50%) scale(0.3); } 100% { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
   @keyframes glowFade { to { opacity: 0; } }
@@ -174,10 +176,10 @@
   .upload-zone input { display: none; }
   .image-preview { max-width: 100px; max-height: 100px; margin: 10px auto; border-radius: 8px; display: none; }
   .image-preview.visible { display: block; }
-  .preview-box { border-radius: 10px; padding: 40px 20px; display: flex; align-items: center; justify-content: center; min-height: 160px; margin-bottom: 16px; background: radial-gradient(ellipse at 50% 50%, #1a2a1a 0%, #0a0e0a 100%); }
-  .mini-achievement { display: flex; align-items: center; position: relative; width: 100%; max-width: 640px; }
-  .mini-xbox { min-height: 64px; padding: 10px 20px 10px 64px; background: linear-gradient(180deg, #4a4a4a 0%, #2a2a2a 50%, #1a1a1a 100%); border-radius: 32px; border: 2px solid #555; box-shadow: 0 4px 20px rgba(0,0,0,0.5); }
-  .mini-xbox .mini-icon { position: absolute; left: 8px; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; background: radial-gradient(circle at 30% 30%, #5cbf2a, #2d8a1a); border-radius: 50%; border: 2px solid #7dd84a; flex-shrink: 0; z-index: 2; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .preview-box { border-radius: 10px; padding: 40px 20px; display: flex; align-items: center; justify-content: center; min-height: 160px; margin-bottom: 16px; background: radial-gradient(ellipse at 50% 50%, #1a2a1a 0%, #0a0e0a 100%); transition: background 0.4s; }
+  .preview-bg-xbox { background: radial-gradient(ellipse at 50% 50%, #1a2a1a 0%, #0a0e0a 100%); }
+  .preview-bg-steam { background: radial-gradient(ellipse at 50% 50%, #262b33 0%, #0b0d10 100%); }
+  .preview-bg-playstation { background: radial-gradient(ellipse at 50% 50%, #0a2a4a 0%, #03101d 100%); }
   .mini-xbox .mini-icon svg, .mini-xbox .mini-icon img { width: 28px; height: 28px; object-fit: cover; }
   .mini-xbox .mini-text { padding-left: 0; }
   .mini-xbox .mini-title { font-size: 13px; font-weight: 400; color: #ccc; margin-bottom: 2px; }
@@ -378,8 +380,8 @@ async function makeSmallIcon(file) {
 }
  
 async function drawPNG(style, color, iType, iKey, iSrc, title, subtitle, filename) {
-  var pal = PALETTES[color] || PALETTES.green;
-  var W = 900, H = 300;
+  var STYLE_BG = { xbox:{bg1:'#1a2a1a',bg2:'#050805'}, steam:{bg1:'#262b33',bg2:'#0b0d10'}, playstation:{bg1:'#0a2a4a',bg2:'#03101d'} };
+  var pal = STYLE_BG[style] || PALETTES[color] || PALETTES.green;  var W = 900, H = 300;
   var canvas = document.createElement('canvas');
   canvas.width = W; canvas.height = H;
   var ctx = canvas.getContext('2d');
@@ -636,8 +638,8 @@ function initCreator() {
   });
 
   function updatePreview() {
-    document.getElementById('preview').className = 'mini-achievement mini-' + currentStyle;
-    var iconSlot = document.getElementById('previewIcon');
+    document.getElementById('previewBox').className = 'preview-box preview-bg-' + currentStyle;
+    document.getElementById('preview').className = 'mini-achievement mini-' + currentStyle;    var iconSlot = document.getElementById('previewIcon');
     if (iconType === 'custom') {
       var src = customIconBase64 || customIconUrl;
       iconSlot.innerHTML = src ? '<img src="' + src + '" alt="icon">' : '';
