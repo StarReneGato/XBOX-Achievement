@@ -284,6 +284,7 @@
             <p>Или нажми, чтобы загрузить файл</p>
             <input type="file" id="fileInput" accept="image/*">
           </div>
+          <p style="color:#888;font-size:12px;margin-top:8px;">Загруженная картинка сжимается до миниатюры и вшивается в ссылку. Для максимально короткой ссылки вставь URL картинки в поле выше.</p>
           <img class="image-preview" id="imagePreview" alt="preview">
         </div>
       </div>
@@ -348,6 +349,34 @@ function svgToImg(svgStr) { var withNs = svgStr.indexOf('xmlns') === -1 ? svgStr
 function roundRect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
 function wrapText(ctx, text, x, y, maxWidth, lineHeight) { var words = String(text).split(' '); var line = ''; var lines = []; for (var i = 0; i < words.length; i++) { var test = line + words[i] + ' '; if (ctx.measureText(test).width > maxWidth && line !== '') { lines.push(line.trim()); line = words[i] + ' '; } else { line = test; } } lines.push(line.trim()); for (var j = 0; j < lines.length; j++) ctx.fillText(lines[j], x, y + j * lineHeight); return lines.length; }
 
+ function compressImage(file, side, quality) {
+  return new Promise(function(resolve, reject) {
+    var url = URL.createObjectURL(file);
+    var img = new Image();
+    img.onload = function() {
+      var canvas = document.createElement('canvas');
+      canvas.width = side; canvas.height = side;
+      var ctx = canvas.getContext('2d');
+      var scale = Math.max(side / img.width, side / img.height);
+      var dw = img.width * scale, dh = img.height * scale;
+      ctx.drawImage(img, (side - dw) / 2, (side - dh) / 2, dw, dh);
+      URL.revokeObjectURL(url);
+      resolve(canvas.toDataURL('image/jpeg', quality));
+    };
+    img.onerror = function() { URL.revokeObjectURL(url); reject(new Error('img')); };
+    img.src = url;
+  });
+}
+
+async function makeSmallIcon(file) {
+  var attempts = [[96, 0.6], [80, 0.5], [64, 0.45], [48, 0.4]];
+  for (var i = 0; i < attempts.length; i++) {
+    var d = await compressImage(file, attempts[i][0], attempts[i][1]);
+    if (d.length <= 2600) return d;
+  }
+  return compressImage(file, 48, 0.35);
+}
+ 
 async function drawPNG(style, color, iType, iKey, iSrc, title, subtitle, filename) {
   var pal = PALETTES[color] || PALETTES.green;
   var W = 900, H = 300;
@@ -592,13 +621,12 @@ function initCreator() {
   fileInput.onchange = function(e) {
     var file = e.target.files[0];
     if (!file) return;
-    var reader = new FileReader();
-    reader.onload = function(ev) {
-      customIconBase64 = ev.target.result; customIconUrl = ''; imageUrlInput.value = '';
+    makeSmallIcon(file).then(function(dataUrl) {
+      customIconBase64 = dataUrl; customIconUrl = ''; imageUrlInput.value = '';
       imagePreview.src = customIconBase64; imagePreview.classList.add('visible');
       updatePreview();
-    };
-    reader.readAsDataURL(file);
+      showToast('🖼️ Картинка сжата — ссылка короткая');
+    }).catch(function() { showToast('❌ Не удалось обработать картинку'); });
   };
   imageUrlInput.addEventListener('input', function() {
     customIconUrl = imageUrlInput.value.trim(); customIconBase64 = '';
